@@ -1,44 +1,33 @@
-# A2
+# ASSIGNMENT 2
 
-Project for Assignment 2
+# Stuff Lending System
 
-A project template based on gradle and a gitlab pipeline. You should always build and run the application using gradle regularely.
+## Contributors
 
-[design.md](design.md) contains the prescribed architectural design of the application.
+### MUTONDO WA KAHEMBI - mw223yc
+### AMOL KAUSHIK - ak225as
+### DHRUV GALBANI - dg222jz
 
-## Building
-The build must pass by running console command:  
-`./gradlew build`  
-Note that you should get a report over the quality like:
-```
-CodeQualityTests > codeQuality() STANDARD_OUT
-    0 CheckStyle Issues in controller/App.java
-    0 CheckStyle Issues in controller/Simple.java
-    0 CheckStyle Issues in model/Simple.java
-    0 CheckStyle Issues in view/Simple.java
-    0 FindBugs Issues in controller/App.java
-    0 FindBugs Issues in model/Simple.java
-    0 FindBugs Issues in view/Simple.java
-    0 FindBugs Issues in controller/Simple.java
-```
+## Overview
 
-Removing or manipulating the code quality checks results in an immediate assignment **Fail**. 
+This repository contains the Stuff Lending System, an application that allows users to lend and borrow stuff from other users. ChatGPT and GitHub Copilot were used for simple code and semantic errors. The system is built using the MVC architecture, with the following components:
 
-## Running
-The application should start by running console command:  
-`./gradlew run -q --console=plain`
+## Model
+1. Admin
+2. Member
+3. Item
+4. Contract
+5. Enum Category
 
-## Adding Your Own Code
-The `Simple` classes project should likely be removed do not forget to also remove the test case associated to `model.Simple`.  
+## View
+1. ConsoleUi
+2. MenuUi
 
-Add your own code to the packages respectively and feel free to add automatic test cases for your own code. A good process is to design a little - code a little - test a little one feature at a time and then iterate.
+## Controller
+1. ContractController
+2. ItemController
+3. MemberController
+4. AdminController
+5. MainController
+6. App
 
-## Versioning
-
-Adhere to the git versioning instructions according to the assignment.
-
-## System test
-Adhere to the instructions according to the assigment.
-
-## Handing In
-Adhere to the instructions according to the assigment.
