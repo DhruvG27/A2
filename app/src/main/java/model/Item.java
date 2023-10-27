@@ -16,7 +16,7 @@ public class Item implements Cloneable {
   private String description;
   private Boolean available;
   private int creation;
-  private Member owner;
+  private transient Member owner;
   private List<Contract> contracts = new ArrayList<>();
 
   /**

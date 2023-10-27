@@ -12,10 +12,11 @@ public class Member implements Cloneable {
   private String memberId;
   private String phone;
   private int balance;
-  private int creation;  
+  private int creation;
   private String username;
   private String password;
   private Role role;
+
   private ArrayList<Contract> contracts = new ArrayList<Contract>();
   private ArrayList<Item> items = new ArrayList<Item>();
   private ArrayList<String> ids = new ArrayList<String>();
@@ -34,18 +35,17 @@ public class Member implements Cloneable {
    */
   public Member(String name, String email, String phone, int balance,
       ArrayList<Item> items, ArrayList<Contract> contracts, Admin admin) {
-    
+
     checkName(name);
     checkEmail(email);
     this.name = name;
     this.email = email;
     this.memberId = generateId();
- 
+
     this.phone = phone;
     this.balance = balance;
     this.items = new ArrayList<>(items);
     this.contracts = new ArrayList<>(contracts);
-    // seen from StackOverflow just wanted to try it
     this.creation = admin != null ? admin.getDay() : 0;
   }
 
@@ -63,8 +63,8 @@ public class Member implements Cloneable {
    * @param contracts the member's contracts
    */
   public Member(String name, String email, String phone, int balance,
-                ArrayList<Item> items, ArrayList<Contract> contracts,
-                Admin admin, String username, String password, Role role) {
+      ArrayList<Item> items, ArrayList<Contract> contracts,
+      Admin admin, String username, String password, Role role) {
     this(name, email, phone, balance, items, contracts, admin);
     this.role = role;
     this.username = username;
@@ -72,12 +72,14 @@ public class Member implements Cloneable {
   }
 
   /**
-   * Creates a new Member object with the same attributes as the given Member object.
+   * Creates a new Member object with the same attributes as the given Member
+   * object.
    *
    * @param member the Member object to copy
-   * @return a new Member object with the same attributes as the given Member object
+   * @return a new Member object with the same attributes as the given Member
+   *         object
    */
-  
+
   public Member copy(Member member) {
     return member.clone();
   }
@@ -97,27 +99,25 @@ public class Member implements Cloneable {
     }
   }
 
-  
   public void addCredits(int credits) {
     balance += credits;
   }
 
   /**
-  * Adds the specified item to the member's list of items.
-  * If the item's owner is the member, adds 200 credits to the member's balance.
-  *
-  * @param item the item to be added
-  */
+   * Adds the specified item to the member's list of items.
+   * If the item's owner is the member, adds 200 credits to the member's balance.
+   *
+   * @param item the item to be added
+   */
   public void addItem(Item item) {
     items.add(item);
     this.balance += 100;
   }
 
-
   /**
    * Removes the specified item from the member's list of items.
    *
-   * @param item the item to be removed
+   * @param item  the item to be removed
    * @param admin the admin.
    */
   public void removeItem(Item item, Admin admin) {
@@ -167,8 +167,8 @@ public class Member implements Cloneable {
     return role;
   }
 
+  // Move to controller
 
-  //Move to controller
   /**
    * provide current balance.
    *
@@ -194,7 +194,6 @@ public class Member implements Cloneable {
     return new ArrayList<>(items);
   }
 
-
   private String generateId() {
     StringBuffer buf = new StringBuffer();
     String chars = "abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -211,21 +210,20 @@ public class Member implements Cloneable {
     }
   }
 
-
   /**
-  * Updates the member's name, email, and phone number.
-  * Throws an IllegalArgumentException if the name or email is invalid.
-  *
-  * @param name the new name of the member
-  * @param email the new email of the member
-  * @param phone the new phone number of the member
-  * @throws IllegalArgumentException if the name or email is invalid
-  */
+   * Updates the member's name, email, and phone number.
+   * Throws an IllegalArgumentException if the name or email is invalid.
+   *
+   * @param name  the new name of the member
+   * @param email the new email of the member
+   * @param phone the new phone number of the member
+   * @throws IllegalArgumentException if the name or email is invalid
+   */
   public void updateMemberInformation(String name, String email, String phone) {
-    
+
     checkName(name);
     checkEmail(email);
-  
+
     this.name = name;
     this.email = email;
     this.phone = phone;
@@ -245,8 +243,7 @@ public class Member implements Cloneable {
     } catch (CloneNotSupportedException e) {
       throw new AssertionError(); // should not happen
     }
-    
-  }
 
+  }
 
 }

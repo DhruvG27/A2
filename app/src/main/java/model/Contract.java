@@ -8,8 +8,8 @@ public class Contract {
 
   private int start; // Time
   private int end;
-  private Member owner;
-  private Member borrower;
+  private transient Member owner;
+  private transient Member borrower;
   private Item item;
   private int cost;
 

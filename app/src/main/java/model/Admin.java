@@ -8,14 +8,14 @@ import java.util.List;
  * This is a class Javadoc comment.
  * Responsible for adding a member to the club.
  */
-public class Admin extends Member{
-
-  private List<Member> members = new ArrayList<Member>();
+public class Admin extends Member {
+  //transient keyword taken from javapoint tutorials and geekforgeek
+  private transient List<Member> members = new ArrayList<Member>();
   private int currentDay = 100;
 
   public Admin(String name, String email, String phone, int balance,
-                ArrayList<Item> items, ArrayList<Contract> contracts,
-                String username, String password) {
+               ArrayList<Item> items, ArrayList<Contract> contracts,
+               String username, String password) {
     super(name, email, phone, balance, items, contracts, null, username, password, Role.ADMIN);
   }
 
@@ -67,6 +67,7 @@ public class Admin extends Member{
     }
   }
 
+
   /**
    * Login with username and password.
    *
@@ -82,7 +83,6 @@ public class Admin extends Member{
     }
     return null;
   }
-
 
   public void removeMember(Member member) {
     members.remove(member);
