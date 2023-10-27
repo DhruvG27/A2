@@ -4,30 +4,15 @@
 
 ## Contributors
 
-### MUTONDO WA KAHEMBI - mw223yc
-### AMOL KAUSHIK - ak225as
-### DHRUV GALBANI - dg222jz
+### DHRUV GULABANI - dg222jz
 
 ## Overview
 
-This repository contains the Stuff Lending System, an application that allows users to lend and borrow stuff from other users. ChatGPT and GitHub Copilot were used for simple code and semantic errors. The system is built using the MVC architecture, with the following components:
+Now a role has been added and as soon as the app is run then all users are listed and the person accessing the app has to write down the username and password to either login as a member or an admin. At the moment the Admin id password is username:- "tobias", pwd :- "tobias1234". For users the hardcoded username and password is as follows 
+1. "johng", "johng1234"
+2. "jane", "jane1234"
+3. "mark", "mark1234"
+4. "bob", "bob1234"
+5. "alice", "alice1234"
 
-## Model
-1. Admin
-2. Member
-3. Item
-4. Contract
-5. Enum Category
-
-## View
-1. ConsoleUi
-2. MenuUi
-
-## Controller
-1. ContractController
-2. ItemController
-3. MemberController
-4. AdminController
-5. MainController
-6. App
-
+This ensures that only the saved users are logged in and and they will be able to see all the options.
