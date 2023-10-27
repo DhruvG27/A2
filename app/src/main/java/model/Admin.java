@@ -8,10 +8,16 @@ import java.util.List;
  * This is a class Javadoc comment.
  * Responsible for adding a member to the club.
  */
-public class Admin {
+public class Admin extends Member{
 
   private List<Member> members = new ArrayList<Member>();
   private int currentDay = 100;
+
+  public Admin(String name, String email, String phone, int balance,
+                ArrayList<Item> items, ArrayList<Contract> contracts,
+                String username, String password) {
+    super(name, email, phone, balance, items, contracts, null, username, password, Role.ADMIN);
+  }
 
   /**
    * This is a method Javadoc comment.
@@ -26,10 +32,11 @@ public class Admin {
    * @return the added member.
    */
   public Member addMember(String name, String email, String memberId, String phone,
-      int balance, ArrayList<Item> items, ArrayList<Contract> contracts) {
+                          int balance, ArrayList<Item> items, ArrayList<Contract> contracts, String username,
+                          String password, Role role) {
 
     validate(email, phone);
-    Member m = new Member(name, email, phone, balance, items, contracts, this);
+    Member m = new Member(name, email, phone, balance, items, contracts, this, username, password, role);
     members.add(m);
     return m;
   }
@@ -42,7 +49,7 @@ public class Admin {
    */
   public Member addMember(Member m) {
     return addMember(m.getName(), m.getEmail(), m.getMemberId(), m.getPhone(), m.getBalance(),
-        m.getItems(), m.getContracts());
+        m.getItems(), m.getContracts(), m.getUsername(), m.getPassword(), m.getRole());
   }
 
 
@@ -59,6 +66,23 @@ public class Admin {
       }
     }
   }
+
+  /**
+   * Login with username and password.
+   *
+   * @param username the username
+   * @param password the password to login
+   */
+  public Member login(String username, String password) {
+    for (Member member : members) {
+      if (member.getUsername() != null && member.getPassword() != null &&
+          member.getUsername().equals(username) && member.getPassword().equals(password)) {
+        return member;
+      }
+    }
+    return null;
+  }
+
 
   public void removeMember(Member member) {
     members.remove(member);
