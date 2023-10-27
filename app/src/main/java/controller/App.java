@@ -8,7 +8,6 @@ import model.Item;
 import view.ConsoleUi;
 import view.MenuUi;
 
-
 /**
  * Responsible for starting the application.
  */

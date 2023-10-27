@@ -16,7 +16,7 @@ public class Item implements Cloneable {
   private String description;
   private Boolean available;
   private int creation;
-  private transient Member owner;
+  private Member owner;
   private List<Contract> contracts = new ArrayList<>();
 
   /**
@@ -31,7 +31,7 @@ public class Item implements Cloneable {
 
   // no quantity, take it out
   public Item(String name, int price, Category category, String description,
-      Boolean available, Member owner, List<Contract> contracts, Admin admin) {
+              Boolean available, Member owner, List<Contract> contracts, Admin admin) {
     this.name = name;
     this.price = price;
     this.category = category;
@@ -68,7 +68,7 @@ public class Item implements Cloneable {
     return description;
   }
 
-  
+
   public Boolean getAvailable() {
     return available;
   }
@@ -92,13 +92,11 @@ public class Item implements Cloneable {
   }
 
 
-
   /**
    * update availability of item.
    *
    * @param available the availability.
-   * @param admin the admin.
-   *
+   * @param admin     the admin.
    */
   public void updateAvailability(Boolean available, Admin admin) {
     for (Contract contract : contracts) {
@@ -129,20 +127,20 @@ public class Item implements Cloneable {
   /**
    * update availability of item.
    *
-   * @param name2 for name
-   * @param price2 for price
+   * @param name2        for name
+   * @param price2       for price
    * @param description2 for description
-   * @param available2 for availability
-   * @param contracts2 for contracts
+   * @param available2   for availability
+   * @param contracts2   for contracts
    */
   public void updateItem(String name2, int price2, String description2, Boolean available2,
-      List<Contract> contracts2) {
+                         List<Contract> contracts2) {
     this.name = name2;
     this.price = price2;
     this.description = description2;
     this.available = available2;
     this.contracts = Collections.unmodifiableList(contracts2);
-    
+
   }
 
   @Override
@@ -155,7 +153,7 @@ public class Item implements Cloneable {
     } catch (CloneNotSupportedException e) {
       throw new AssertionError(); // should not happen
     }
-   
+
   }
 
   public void updateOwner(Member owner) {

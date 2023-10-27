@@ -1,5 +1,6 @@
 package model;
 
+import com.google.gson.annotations.Expose;
 import java.util.ArrayList;
 
 /**
@@ -17,7 +18,9 @@ public class Member implements Cloneable {
   private String password;
   private Role role;
 
+  @Expose
   private ArrayList<Contract> contracts = new ArrayList<Contract>();
+  @Expose
   private ArrayList<Item> items = new ArrayList<Item>();
   private ArrayList<String> ids = new ArrayList<String>();
 
@@ -34,7 +37,7 @@ public class Member implements Cloneable {
    * @param items   the member's items
    */
   public Member(String name, String email, String phone, int balance,
-      ArrayList<Item> items, ArrayList<Contract> contracts, Admin admin) {
+                ArrayList<Item> items, ArrayList<Contract> contracts, Admin admin) {
 
     checkName(name);
     checkEmail(email);
@@ -63,8 +66,8 @@ public class Member implements Cloneable {
    * @param contracts the member's contracts
    */
   public Member(String name, String email, String phone, int balance,
-      ArrayList<Item> items, ArrayList<Contract> contracts,
-      Admin admin, String username, String password, Role role) {
+                ArrayList<Item> items, ArrayList<Contract> contracts,
+                Admin admin, String username, String password, Role role) {
     this(name, email, phone, balance, items, contracts, admin);
     this.role = role;
     this.username = username;
@@ -72,12 +75,10 @@ public class Member implements Cloneable {
   }
 
   /**
-   * Creates a new Member object with the same attributes as the given Member
-   * object.
+   * Creates a new Member object with the same attributes as the given Member object.
    *
    * @param member the Member object to copy
-   * @return a new Member object with the same attributes as the given Member
-   *         object
+   * @return a new Member object with the same attributes as the given Member object
    */
 
   public Member copy(Member member) {
@@ -99,6 +100,7 @@ public class Member implements Cloneable {
     }
   }
 
+
   public void addCredits(int credits) {
     balance += credits;
   }
@@ -113,6 +115,7 @@ public class Member implements Cloneable {
     items.add(item);
     this.balance += 100;
   }
+
 
   /**
    * Removes the specified item from the member's list of items.
@@ -167,7 +170,8 @@ public class Member implements Cloneable {
     return role;
   }
 
-  // Move to controller
+
+  //Move to controller
 
   /**
    * provide current balance.
@@ -194,6 +198,7 @@ public class Member implements Cloneable {
     return new ArrayList<>(items);
   }
 
+
   private String generateId() {
     StringBuffer buf = new StringBuffer();
     String chars = "abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -209,6 +214,7 @@ public class Member implements Cloneable {
       return id;
     }
   }
+
 
   /**
    * Updates the member's name, email, and phone number.
@@ -245,5 +251,6 @@ public class Member implements Cloneable {
     }
 
   }
+
 
 }

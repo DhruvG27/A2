@@ -416,8 +416,7 @@ public class ConsoleUi {
   }
 
   /**
-   * This method to choose a category choice and returns the corresponding.
-   * Category enum value.
+   * This method to choose a category choice and returns the corresponding Category enum value.
    *
    * @param string the prompt message to display to the user
    * @return the Category enum value corresponding to the user's choice

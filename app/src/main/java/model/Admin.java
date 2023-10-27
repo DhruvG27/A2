@@ -1,5 +1,6 @@
 package model;
 
+import com.google.gson.annotations.Expose;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -10,8 +11,8 @@ import java.util.List;
  */
 public class Admin extends Member {
 
-  //transient keyword taken from javapoint tutorials and geekforgeek
-  private transient List<Member> members = new ArrayList<Member>();
+  @Expose
+  private List<Member> members = new ArrayList<Member>();
   private int currentDay = 100;
 
   public Admin(String name, String email, String phone, int balance,
@@ -76,10 +77,14 @@ public class Admin extends Member {
    * @param password the password to login
    */
   public Member login(String username, String password) {
+    if (getUsername() != null && getPassword() != null
+        && getUsername().equals(username) && getPassword().equals(password)) {
+      return this;
+    }
+
     for (Member member : members) {
-      if (member.getUsername() != null && member.getPassword() != null 
-            && member.getUsername().equals(username) 
-            && member.getPassword().equals(password)) {
+      if (member.getUsername() != null && member.getPassword() != null
+          && member.getUsername().equals(username) && member.getPassword().equals(password)) {
         return member;
       }
     }
