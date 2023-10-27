@@ -1,24 +1,21 @@
 package model;
 
+import org.junit.jupiter.api.Test;
+
+import java.util.ArrayList;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.util.ArrayList;
-
-import javax.print.attribute.standard.MediaSize.Other;
-
-import model.Admin;
-
-import org.junit.jupiter.api.Test;
 
 public class SLSTesting {
 
   @Test
   // Check that there are at least 3 members in the system
   public void testMemberListSizeGreaterThanTwo() {
-    Admin admin = new Admin();
+    Admin admin = new Admin("Tobias", "tobias@gmail", "87868769797", 5000,
+        new ArrayList<Item>(), new ArrayList<Contract>(), "tobias", "tobias1234");
     Member m1 = new Member("M1", "M1@gmail", "3452345135", 500, new ArrayList<Item>(), new ArrayList<Contract>(),
         admin);
     Member m2 = new Member("M2", "M2@gmail", "3452341345", 100, new ArrayList<Item>(), new ArrayList<Contract>(),
@@ -37,7 +34,8 @@ public class SLSTesting {
   // Check that one member (M1) with 500 credits. M1 has two items for lending, I1
   // with cost 50 one cheap I2 cost 10
   public void memberData() {
-    Admin admin = new Admin();
+    Admin admin = new Admin("Tobias", "tobias@gmail", "87868769797", 5000,
+        new ArrayList<Item>(), new ArrayList<Contract>(), "tobias", "tobias1234");
 
     Member m1 = new Member("M1", "M1@gmail", "3452345135", 500, new ArrayList<Item>(), new ArrayList<Contract>(),
         admin);
@@ -75,7 +73,8 @@ public class SLSTesting {
   // check that create member works with duplicate email and phone
   public void checkCreateMember() {
 
-    Admin admin = new Admin();
+    Admin admin = new Admin("Tobias", "tobias@gmail", "87868769797", 5000,
+        new ArrayList<Item>(), new ArrayList<Contract>(), "tobias", "tobias1234");
 
     // Create a member with name: "Allan Turing", email: "allan@enigma.com", phone:
     // "123456"
@@ -139,8 +138,8 @@ public class SLSTesting {
 
   @Test
   public void testCreateItem() {
-
-    Admin admin = new Admin();
+    Admin admin = new Admin("Tobias", "tobias@gmail", "87868769797", 5000,
+        new ArrayList<Item>(), new ArrayList<Contract>(), "tobias", "tobias1234");
 
     // Create a member with name: "Allan Turing", email: "allan@enigma", phone:
     // "123456"
@@ -174,17 +173,17 @@ public class SLSTesting {
 
   @Test
   public void testDeleteItem() {
-
-    Admin admin = new Admin();
+    Admin admin = new Admin("Tobias", "tobias@gmail", "87868769797", 5000,
+        new ArrayList<Item>(), new ArrayList<Contract>(), "tobias", "tobias1234");
 
     // Create a member with name: "Allan Turing", email: "allan@enigma", phone:
     // "123456"
     Member allan = new Member("Allan Turing", "allan@enigma", "123456", 0, new ArrayList<Item>(),
         new ArrayList<Contract>(), admin);
-    
+
     Member turing = new Member("Turing", "turing@enigma", "342523", 0, new ArrayList<Item>(), new ArrayList<Contract>(),
         admin);
-    
+
 
     // Create an item with name: "Item1", price: 100, category: OTHER, description:
     // "null", available: true, availableDays: 0, owner: allan
@@ -216,14 +215,15 @@ public class SLSTesting {
     allan.removeItem(item1, admin);
     assertEquals(1, allan.getItems().size(), "Item list size should be 1");
     assertEquals("Item2", allan.getItems().get(0).getName(), "Item2 should be at the first index.");
-    
+
     assertFalse(allan.getItems().contains(item1), "Item1 should have been returned for allan");
   }
 
 
   @Test
   public void testCanEstablishContract() {
-    Admin admin = new Admin();
+    Admin admin = new Admin("Tobias", "tobias@gmail", "87868769797", 5000,
+        new ArrayList<Item>(), new ArrayList<Contract>(), "tobias", "tobias1234");
     Member m1 = new Member("M1", "M1@gmail", "3452345135", 500, new ArrayList<Item>(), new ArrayList<Contract>(), admin);
     admin.addMember(m1);
     Member m2 = new Member("M2", "M2@gmail", "3452341345", 100, new ArrayList<Item>(), new ArrayList<Contract>(), admin);
@@ -234,7 +234,7 @@ public class SLSTesting {
     i2.addContract(contractM1);
 
     assertTrue(i2.getContracts().contains(contractM1), "The contract should show up in the contract list");
-    
+
   }
 
 
@@ -289,11 +289,6 @@ public class SLSTesting {
     Contract contractM3 = new Contract(104, 106, m1, m3, i2, i2.getPrice());  
     //assertFalse(contractM3.canEstablishContract());
   } */
-  
-  
 
 
-
-
- 
 }

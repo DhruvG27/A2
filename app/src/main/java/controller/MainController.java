@@ -1,11 +1,12 @@
 package controller;
 
-import java.util.List;
 import model.Admin;
 import model.Item;
 import model.Member;
 import view.ConsoleUi;
 import view.MenuUi;
+
+import java.util.List;
 
 /**
  * This is a class javadoc comment.
@@ -19,21 +20,36 @@ public class MainController {
    * Run the MainMenu.
    */
   public void run(Admin admin, ConsoleUi ui, MenuUi menu) {
+    Member loggedInMember = null;
+
+    System.out.println("Do you want to login? (y/n)");
+    if (menu.getInput().equals("y")) {
+      System.out.println("Please enter your username : ");
+      String username = menu.getInput();
+      System.out.println("Please enter your password : ");
+      String password = menu.getInput();
+
+      loggedInMember = admin.login(username, password);
+      if (loggedInMember != null) {
+        System.out.println("Welcome " + loggedInMember.getName());
+      }
+    }
+
     int choice = -1;
     while (choice != 0) {
       try {
         ui.printCurrentDay(admin);
-        menu.printMainMenu();
+        menu.printMainMenu(loggedInMember);
         choice = menu.getChoice();
         switch (choice) {
           case 0:
             ui.print("Exiting...");
             return;
           case 1:
-            memberMenu(admin, ui, menu);
+            memberMenu(admin, ui, menu, loggedInMember);
             break;
           case 2:
-            itemMenu(admin, ui, menu);
+            itemMenu(admin, ui, menu, loggedInMember);
             break;
           case 3:
             contractMenu(admin, ui, menu);
@@ -58,7 +74,7 @@ public class MainController {
    * @param ui    the console ui.
    */
   public void advanceDay(Admin admin, ConsoleUi ui, MenuUi menu) {
-    int choice  = -1;
+    int choice = -1;
     while (choice != 0) {
       try {
         ui.printCurrentDay(admin);
@@ -73,7 +89,7 @@ public class MainController {
             ui.print("Advance day by 1");
             AdminController adminctrl = new AdminController();
             adminctrl.advanceDay(admin, ui);
-            
+
             break;
           default:
             ui.print("Invalid choice");
@@ -88,15 +104,16 @@ public class MainController {
   /**
    * Run the member menu.
    *
-   * @param admin the admin.
-   * @param ui    the console ui
+   * @param admin  the admin.
+   * @param ui     the console ui
+   * @param member the logged in member
    */
-  public void memberMenu(Admin admin, ConsoleUi ui, MenuUi menu) {
+  public void memberMenu(Admin admin, ConsoleUi ui, MenuUi menu, Member member) {
 
     int choice = -1;
     while (choice != 0) {
       try {
-        menu.printMemberMenu();
+        menu.printMemberMenu(member);
         choice = menu.getChoice();
         switch (choice) {
           case 0:
@@ -106,7 +123,7 @@ public class MainController {
           case 1:
             // List all members in a simple way
             ui.simpleListMember(admin.getMembers());
-            manageMember(admin, ui, menu);
+            manageMember(admin, ui, menu, member);
             break;
 
           case 2:
@@ -116,7 +133,7 @@ public class MainController {
               adminctrl.addNewMember(admin, ui);
             } catch (Exception e) {
               ui.printError();
-              memberMenu(admin, ui, menu);
+              memberMenu(admin, ui, menu, member);
             }
             break;
 
@@ -138,11 +155,11 @@ public class MainController {
   /**
    * Manage the selected member.
    */
-  public void manageMember(Admin admin, ConsoleUi ui, MenuUi menu) {
+  public void manageMember(Admin admin, ConsoleUi ui, MenuUi menu, Member loggedInMember) {
     int choice = -1;
     while (choice != 0) {
       try {
-        menu.manageMemberMenu();
+        menu.manageMemberMenu(loggedInMember);
         choice = menu.getChoice();
 
         switch (choice) {
@@ -159,7 +176,7 @@ public class MainController {
           case 2:
             // Change a member's information
             Member member = ui.selectMember(admin.getMembers(),
-                  "Choose a member to change their information");
+                "Choose a member to change their information");
 
             AdminController adminctrl = new AdminController();
             adminctrl.updateMemberInfo(admin, member, ui);
@@ -170,7 +187,7 @@ public class MainController {
             // Delete a member
             ui.print("Delete a member.");
             Member membertodelete = ui.selectMember(admin.getMembers(),
-                           "Choose a member to delete");
+                "Choose a member to delete");
             admin.removeMember(membertodelete);
             break;
 
@@ -208,12 +225,12 @@ public class MainController {
    * @param admin the admin.
    * @param ui    the console ui.
    */
-  public void itemMenu(Admin admin, ConsoleUi ui, MenuUi menu) {
+  public void itemMenu(Admin admin, ConsoleUi ui, MenuUi menu, Member loggedInMember) {
 
     int choice = -1;
     while (choice != 0) {
       try {
-        menu.printItemMenu();
+        menu.printItemMenu(loggedInMember);
         choice = menu.getChoice();
         switch (choice) {
 
@@ -232,11 +249,11 @@ public class MainController {
             ui.print("\nMember to create an item for: ");
             try {
               MemberController mmbrctrl = new MemberController();
-              mmbrctrl.addNewItem(admin, ui.selectMember(admin.getMembers(), 
-                      "Choose the member to add the item"), ui);
+              mmbrctrl.addNewItem(admin, ui.selectMember(admin.getMembers(),
+                  "Choose the member to add the item"), ui);
             } catch (Exception e) {
               ui.printError();
-              itemMenu(admin, ui, menu);
+              itemMenu(admin, ui, menu, loggedInMember);
             }
             break;
 
@@ -246,13 +263,13 @@ public class MainController {
 
               MemberController mmbrctrl = new MemberController();
               Member member = ui.selectMember(admin.getMembers(),
-                       "Choose a member to change their item info: ");
+                  "Choose a member to change their item info: ");
               Item item = ui.selectItem(member, "Choose the item to edit: ");
               mmbrctrl.updateItemInfo(item, ui);
 
             } catch (Exception e) {
               ui.printError();
-              itemMenu(admin, ui, menu);
+              itemMenu(admin, ui, menu, loggedInMember);
             }
             break;
 
@@ -261,11 +278,11 @@ public class MainController {
             ui.print("Delete Item");
 
             MemberController mmbrctrl = new MemberController();
-            Member member = ui.selectMember(admin.getMembers(), 
-                      "Choose a member to delete their item: ");
+            Member member = ui.selectMember(admin.getMembers(),
+                "Choose a member to delete their item: ");
             Item item = ui.selectItem(member, "Choose the item to delete: ");
             mmbrctrl.removeItem(admin, member, item, ui);
-            
+
             break;
 
           default:

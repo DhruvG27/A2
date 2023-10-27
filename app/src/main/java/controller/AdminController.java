@@ -1,10 +1,11 @@
 package controller;
 
-import java.util.ArrayList;
-import java.util.List;
 import model.Admin;
 import model.Member;
 import view.ConsoleUi;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * This is a class Javadoc comment.
@@ -25,17 +26,17 @@ public class AdminController {
    * method to add member.
    *
    * @param admin as admin
-   * @param ui as ui
+   * @param ui    as ui
    */
   public void addMember(Admin admin, ConsoleUi ui) {
 
-    List<Member> members = ui.hardcode();
+    List<Member> members = ui.hardcode(admin);
     ui.printAddMember();
 
     for (Member m : members) {
-      Member addedMember = admin.addMember(m);
-      ui.printMemberAdded(addedMember);
-      
+      // Member addedMember = admin.addMember(m);
+      ui.printMemberAdded(m);
+
     }
   }
 
@@ -43,7 +44,7 @@ public class AdminController {
    * Adds a new member to the system.
    *
    * @param admin the admin
-   * @param ui the Console Ui
+   * @param ui    the Console Ui
    */
   public void addNewMember(Admin admin, ConsoleUi ui) {
 
@@ -53,14 +54,13 @@ public class AdminController {
       String phone = ui.getStringInput("Enter phone: ");
       int balance = 0;
 
-      Member member = new Member(name, email, phone, balance, new ArrayList<>(), 
-                      new ArrayList<>(), admin);
+      Member member = new Member(name, email, phone, balance, new ArrayList<>(),
+          new ArrayList<>(), admin);
       admin.addMember(member);
     } catch (Exception e) {
       ui.print("Invalid input, try again");
     }
   }
-
 
   /**
    * Updates the information of a member.

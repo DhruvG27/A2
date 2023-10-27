@@ -1,7 +1,9 @@
 package controller;
 
-
+import java.util.ArrayList;
 import model.Admin;
+import model.Contract;
+import model.Item;
 import view.ConsoleUi;
 import view.MenuUi;
 
@@ -17,7 +19,8 @@ public class App {
    */
   public static void main(String[] args) {
     ConsoleUi ui = new ConsoleUi();
-    Admin admin = new Admin();
+    Admin admin = new Admin("Tobias", "tobias@gmail", "87868769797", 5000,
+        new ArrayList<Item>(), new ArrayList<Contract>(), "tobias", "tobias1234");
 
     AdminController adminctrl = new AdminController();
     adminctrl.hardcode(admin, ui);

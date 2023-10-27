@@ -1,6 +1,7 @@
 package view;
 
 import java.util.Scanner;
+import model.Member;
 
 /**
  * This is a class Javadoc comment.
@@ -19,24 +20,34 @@ public class MenuUi {
     return number;
   }
 
+  /**
+   * Get login choice from the user.
+   */
+  public String getInput() {
+    return scan.nextLine();
+  }
+
+
   /*private void clear() {
     System.out.print("Press enter to continue...");
     scan.nextLine();
     System.out.print("\033[H\033[2J");
     System.out.flush();
   }*/
-  
-  
+
+
   /**
    * This is a Method Javadoc comment.
    * it prints the member Menu
    */
-  public void printMemberMenu() {
+  public void printMemberMenu(Member member) {
     //clear();
     System.out.println();
     System.out.println("============ Member Menu ==============");
     System.out.println("[1] - List all Members in a simple way");
-    System.out.println("[2] - Create a member");
+    if (member != null) {
+      System.out.println("[2] - Create a member");
+    }
     System.out.println("[3] - List all members in a verbose way");
     System.out.println("[0] - Return to Main Menu");
     System.out.print("Enter your choice: ");
@@ -45,13 +56,15 @@ public class MenuUi {
   /**
    * Manage the selected member.
    */
-  public void manageMemberMenu() {
+  public void manageMemberMenu(Member member) {
     //clear();
     System.out.println();
     System.out.println("=========== Manage the member ===========");
     System.out.println("[1] - Look at a members full information");
-    System.out.println("[2] - Change a member's information");
-    System.out.println("[3] - Delete a member.");
+    if (member != null) {
+      System.out.println("[2] - Change a member's information");
+      System.out.println("[3] - Delete a member.");
+    }
     System.out.println("[0] - Return to member menu");
     System.out.print("Enter your choice: ");
   }
@@ -61,14 +74,16 @@ public class MenuUi {
    * This is a Method Javadoc comment.
    * It prints the Main Menu
    */
-  public void printMainMenu() {
+  public void printMainMenu(Member loggedInUser) {
     //clear();
     System.out.println();
     System.out.println("====== Main Menu ======");
     System.out.println("[1] - Member Menu");
     System.out.println("[2] - Item Menu");
-    System.out.println("[3] - Contract Menu");
-    System.out.println("[4] - Advanced time");
+    if (loggedInUser != null) {
+      System.out.println("[3] - Contract Menu");
+      System.out.println("[4] - Advanced time");
+    }
     System.out.println("[0] - Exit");
     System.out.print("Enter your choice: ");
   }
@@ -77,14 +92,16 @@ public class MenuUi {
    * This is a method Javadoc comment.
    * It prints the Item menu.
    */
-  public void printItemMenu() {
+  public void printItemMenu(Member loggedInMember) {
     //clear();
     System.out.println();
     System.out.println("========= Item Menu =========");
     System.out.println("[1] - View item information");
-    System.out.println("[2] - Create an item");
-    System.out.println("[3] - Change Item information");
-    System.out.println("[4] - Delete Item");
+    if (loggedInMember != null) {
+      System.out.println("[2] - Create an item");
+      System.out.println("[3] - Change Item information");
+      System.out.println("[4] - Delete Item");
+    }
     System.out.println("[0] - Return to main menu");
     System.out.print("Enter your choice: ");
   }

@@ -10,6 +10,7 @@ import model.Category;
 import model.Contract;
 import model.Item;
 import model.Member;
+import model.Role;
 
 /**
  * The class for the console user interface.
@@ -20,7 +21,6 @@ public class ConsoleUi {
 
   public ConsoleUi() {
   }
-
 
   public void print(String message) {
     System.out.println(message);
@@ -219,9 +219,7 @@ public class ConsoleUi {
         print("No member selected");
         return null;
       }
-      
 
-      
     }
   }
 
@@ -268,7 +266,6 @@ public class ConsoleUi {
    * Print the Item full information.
    *
    * @param i the item
-   *
    */
   private void printItemFullInfo(Item i) {
     print("");
@@ -285,7 +282,6 @@ public class ConsoleUi {
     }
 
   }
-
 
   /**
    * This is a class Javadoc comment.
@@ -321,9 +317,8 @@ public class ConsoleUi {
         printItemFullInfo(i);
       }
     }
-    
-  } 
 
+  }
 
   /**
    * This is a method Javadoc comment.
@@ -337,8 +332,8 @@ public class ConsoleUi {
     print("Owner: " + contract.getOwner().getName());
     print("Borrower: " + contract.getBorrower().getName());
     print("Total cost: " + contract.getCost());
-    print("Start Date: " + contract.getStart()); 
-    print("End Date: " + contract.getEnd());   
+    print("Start Date: " + contract.getStart());
+    print("End Date: " + contract.getEnd());
     print("------------------------------------");
   }
 
@@ -348,12 +343,10 @@ public class ConsoleUi {
    *
    * @return the arraylist of members.
    */
-  public List<Member> hardcode() {
-
-    Admin admin = new Admin();
+  public List<Member> hardcode(Admin admin) {
 
     Member john = new Member("John", "john@gmail", "0721234567", 2500,
-        new ArrayList<Item>(), new ArrayList<Contract>(), admin);
+        new ArrayList<Item>(), new ArrayList<Contract>(), admin, "johng", "johng1234", Role.MEMBER);
     Item car = new Item("Volvo", 10, Category.VEHICLE, "Like new",
         true, john, new ArrayList<Contract>(), admin);
     john.addItem(car);
@@ -363,10 +356,9 @@ public class ConsoleUi {
     Item bicycle = new Item("Bicyle", 5, Category.SPORT, "New",
         false, john, new ArrayList<Contract>(), admin);
     john.addItem(bicycle);
-    
 
     Member jane = new Member("Jane", "jane@gmail", "071123456", 3000,
-        new ArrayList<Item>(), new ArrayList<Contract>(), admin);
+        new ArrayList<Item>(), new ArrayList<Contract>(), admin, "jane", "jane1234", Role.MEMBER);
     Item motorcycle = new Item("Motorcycle", 10, Category.VEHICLE,
         "Like new", true, jane, new ArrayList<Contract>(), admin);
     jane.addItem(motorcycle);
@@ -379,10 +371,9 @@ public class ConsoleUi {
     Contract c1 = new Contract(110, 112, john, jane, ps, 12);
     john.addContract(c1);
     ps.addContract(c1);
-    
 
     Member mark = new Member("Mark", "mark@gmail", "071123457", 5000,
-        new ArrayList<Item>(), new ArrayList<Contract>(), admin);
+        new ArrayList<Item>(), new ArrayList<Contract>(), admin, "mark", "mark1234", Role.MEMBER);
     Item boat = new Item("Boat", 10, Category.VEHICLE, "Like new",
         true, mark, new ArrayList<Contract>(), admin);
     mark.addItem(boat);
@@ -392,10 +383,9 @@ public class ConsoleUi {
     Contract c2 = new Contract(111, 125, john, mark, bicycle, 50);
     john.addContract(c2);
     bicycle.addContract(c2);
-    
 
     Member bob = new Member("Bob", "bob@gmail", "073120057", 1000,
-        new ArrayList<Item>(), new ArrayList<Contract>(), admin);
+        new ArrayList<Item>(), new ArrayList<Contract>(), admin, "bob", "bob1234", Role.MEMBER);
     Item truck = new Item("Truck", 10, Category.VEHICLE, "Like new",
         true, bob, new ArrayList<Contract>(), admin);
     bob.addItem(truck);
@@ -407,7 +397,7 @@ public class ConsoleUi {
     bob.addItem(basketball);
 
     Member alice = new Member("Alice", "alice@gmail.com", "071120057", 3,
-        new ArrayList<Item>(), new ArrayList<Contract>(), admin);
+        new ArrayList<Item>(), new ArrayList<Contract>(), admin, "alice", "alice1234", Role.MEMBER);
     admin.addMember(john);
     admin.addMember(bob);
     admin.addMember(alice);
@@ -419,7 +409,8 @@ public class ConsoleUi {
   }
 
   /**
-   * This method to choose a category choice and returns the corresponding Category enum value.
+   * This method to choose a category choice and returns the corresponding
+   * Category enum value.
    *
    * @param string the prompt message to display to the user
    * @return the Category enum value corresponding to the user's choice
