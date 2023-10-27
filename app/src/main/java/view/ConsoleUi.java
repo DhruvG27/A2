@@ -22,6 +22,7 @@ public class ConsoleUi {
   public ConsoleUi() {
   }
 
+
   public void print(String message) {
     System.out.println(message);
   }
@@ -220,6 +221,7 @@ public class ConsoleUi {
         return null;
       }
 
+
     }
   }
 
@@ -283,6 +285,7 @@ public class ConsoleUi {
 
   }
 
+
   /**
    * This is a class Javadoc comment.
    *
@@ -319,6 +322,7 @@ public class ConsoleUi {
     }
 
   }
+
 
   /**
    * This is a method Javadoc comment.
@@ -357,6 +361,7 @@ public class ConsoleUi {
         false, john, new ArrayList<Contract>(), admin);
     john.addItem(bicycle);
 
+
     Member jane = new Member("Jane", "jane@gmail", "071123456", 3000,
         new ArrayList<Item>(), new ArrayList<Contract>(), admin, "jane", "jane1234", Role.MEMBER);
     Item motorcycle = new Item("Motorcycle", 10, Category.VEHICLE,
@@ -372,6 +377,7 @@ public class ConsoleUi {
     john.addContract(c1);
     ps.addContract(c1);
 
+
     Member mark = new Member("Mark", "mark@gmail", "071123457", 5000,
         new ArrayList<Item>(), new ArrayList<Contract>(), admin, "mark", "mark1234", Role.MEMBER);
     Item boat = new Item("Boat", 10, Category.VEHICLE, "Like new",
@@ -383,6 +389,7 @@ public class ConsoleUi {
     Contract c2 = new Contract(111, 125, john, mark, bicycle, 50);
     john.addContract(c2);
     bicycle.addContract(c2);
+
 
     Member bob = new Member("Bob", "bob@gmail", "073120057", 1000,
         new ArrayList<Item>(), new ArrayList<Contract>(), admin, "bob", "bob1234", Role.MEMBER);
@@ -409,7 +416,7 @@ public class ConsoleUi {
   }
 
   /**
-   * This method to choose a category choice and returns the corresponding
+   * This method to choose a category choice and returns the corresponding.
    * Category enum value.
    *
    * @param string the prompt message to display to the user

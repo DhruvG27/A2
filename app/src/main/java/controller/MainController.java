@@ -1,6 +1,7 @@
 package controller;
 
 import model.Admin;
+import model.FileLoader;
 import model.Item;
 import model.Member;
 import view.ConsoleUi;
@@ -13,6 +14,11 @@ import java.util.List;
  * It takes the user input and run the selected option
  */
 public class MainController {
+  private FileLoader fileLoader;
+
+  public MainController(FileLoader fileLoader) {
+    this.fileLoader = fileLoader;
+  }
 
   // MenuUi menu = new MenuUi();
 
@@ -32,6 +38,8 @@ public class MainController {
       loggedInMember = admin.login(username, password);
       if (loggedInMember != null) {
         System.out.println("Welcome " + loggedInMember.getName());
+      } else {
+        System.out.println("Incorrect credentials. Please quit and try again");
       }
     }
 
@@ -44,6 +52,7 @@ public class MainController {
         switch (choice) {
           case 0:
             ui.print("Exiting...");
+            fileLoader.save(admin);
             return;
           case 1:
             memberMenu(admin, ui, menu, loggedInMember);
@@ -87,7 +96,7 @@ public class MainController {
           case 1:
             // Advance day
             ui.print("Advance day by 1");
-            AdminController adminctrl = new AdminController();
+            AdminController adminctrl = new AdminController(fileLoader);
             adminctrl.advanceDay(admin, ui);
 
             break;
@@ -129,7 +138,7 @@ public class MainController {
           case 2:
             // Create a member
             try {
-              controller.AdminController adminctrl = new controller.AdminController();
+              controller.AdminController adminctrl = new controller.AdminController(fileLoader);
               adminctrl.addNewMember(admin, ui);
             } catch (Exception e) {
               ui.printError();
@@ -178,7 +187,7 @@ public class MainController {
             Member member = ui.selectMember(admin.getMembers(),
                 "Choose a member to change their information");
 
-            AdminController adminctrl = new AdminController();
+            AdminController adminctrl = new AdminController(fileLoader);
             adminctrl.updateMemberInfo(admin, member, ui);
 
             break;

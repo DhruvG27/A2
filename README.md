@@ -15,4 +15,9 @@ Now a role has been added and as soon as the app is run then all users are liste
 4. "bob", "bob1234"
 5. "alice", "alice1234"
 
-This ensures that only the saved users are logged in and and they will be able to see all the options.
+This ensures that only the saved users are logged in and and they will be able to see all the options otherwise limited options will be shown
+
+Now Loading and saving file saves JSON file for the output
+
+
+Help of AI such as ChatGPT and copilot along with geek for geeks, java point and stackoverflow were taken

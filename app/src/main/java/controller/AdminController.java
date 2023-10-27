@@ -1,16 +1,21 @@
 package controller;
 
-import model.Admin;
-import model.Member;
-import view.ConsoleUi;
-
 import java.util.ArrayList;
 import java.util.List;
+import model.Admin;
+import model.FileLoader;
+import model.Member;
+import view.ConsoleUi;
 
 /**
  * This is a class Javadoc comment.
  */
 public class AdminController {
+  private final FileLoader fileLoader;
+
+  public AdminController(FileLoader fileLoader) {
+    this.fileLoader = fileLoader;
+  }
 
   /**
    * This is a method a javadoc comment.
@@ -29,12 +34,14 @@ public class AdminController {
    * @param ui    as ui
    */
   public void addMember(Admin admin, ConsoleUi ui) {
-
+    Admin savedAdmin = fileLoader.fetch();
     List<Member> members = ui.hardcode(admin);
+    if (savedAdmin != null) {
+      members = savedAdmin.getMembers();
+    }
     ui.printAddMember();
 
     for (Member m : members) {
-      // Member addedMember = admin.addMember(m);
       ui.printMemberAdded(m);
 
     }
@@ -61,6 +68,7 @@ public class AdminController {
       ui.print("Invalid input, try again");
     }
   }
+
 
   /**
    * Updates the information of a member.
