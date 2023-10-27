@@ -9,6 +9,7 @@ import java.util.List;
  * Responsible for adding a member to the club.
  */
 public class Admin extends Member {
+
   //transient keyword taken from javapoint tutorials and geekforgeek
   private transient List<Member> members = new ArrayList<Member>();
   private int currentDay = 100;
@@ -76,8 +77,9 @@ public class Admin extends Member {
    */
   public Member login(String username, String password) {
     for (Member member : members) {
-      if (member.getUsername() != null && member.getPassword() != null &&
-          member.getUsername().equals(username) && member.getPassword().equals(password)) {
+      if (member.getUsername() != null && member.getPassword() != null 
+            && member.getUsername().equals(username) 
+            && member.getPassword().equals(password)) {
         return member;
       }
     }

@@ -1,13 +1,12 @@
 package controller;
 
+import java.util.List;
 import model.Admin;
 import model.FileLoader;
 import model.Item;
 import model.Member;
 import view.ConsoleUi;
 import view.MenuUi;
-
-import java.util.List;
 
 /**
  * This is a class javadoc comment.

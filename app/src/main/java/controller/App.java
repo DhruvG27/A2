@@ -1,5 +1,6 @@
 package controller;
 
+import java.util.ArrayList;
 import model.Admin;
 import model.Contract;
 import model.FileLoader;
@@ -7,7 +8,6 @@ import model.Item;
 import view.ConsoleUi;
 import view.MenuUi;
 
-import java.util.ArrayList;
 
 /**
  * Responsible for starting the application.
