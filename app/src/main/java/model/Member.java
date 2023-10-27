@@ -12,7 +12,10 @@ public class Member implements Cloneable {
   private String memberId;
   private String phone;
   private int balance;
-  private int creation;
+  private int creation;  
+  private String username;
+  private String password;
+  private Role role;
   private ArrayList<Contract> contracts = new ArrayList<Contract>();
   private ArrayList<Item> items = new ArrayList<Item>();
   private ArrayList<String> ids = new ArrayList<String>();
@@ -42,7 +45,30 @@ public class Member implements Cloneable {
     this.balance = balance;
     this.items = new ArrayList<>(items);
     this.contracts = new ArrayList<>(contracts);
-    this.creation = admin.getDay();
+    // seen from StackOverflow just wanted to try it
+    this.creation = admin != null ? admin.getDay() : 0;
+  }
+
+  /**
+   * This is method javadoc comment.
+   * It checks if the name is not empty, not less than 2 characters
+   * and if the email is not empty, less than 2 characters and
+   * of the correct format.
+   *
+   * @param name      the member's name
+   * @param email     the member's email
+   * @param phone     the member's phone
+   * @param balance   the member's balance
+   * @param items     the member's items
+   * @param contracts the member's contracts
+   */
+  public Member(String name, String email, String phone, int balance,
+                ArrayList<Item> items, ArrayList<Contract> contracts,
+                Admin admin, String username, String password, Role role) {
+    this(name, email, phone, balance, items, contracts, admin);
+    this.role = role;
+    this.username = username;
+    this.password = password;
   }
 
   /**
@@ -53,7 +79,7 @@ public class Member implements Cloneable {
    */
   
   public Member copy(Member member) {
-    return  member.clone();
+    return member.clone();
   }
 
   private void checkName(String name) {
@@ -127,6 +153,18 @@ public class Member implements Cloneable {
 
   public int getBalance() {
     return balance;
+  }
+
+  public String getUsername() {
+    return username;
+  }
+
+  public String getPassword() {
+    return password;
+  }
+
+  public Role getRole() {
+    return role;
   }
 
 
