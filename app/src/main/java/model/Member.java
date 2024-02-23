@@ -1,6 +1,7 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * This is a class Javadoc comment.
@@ -29,14 +30,14 @@ public class Member implements Cloneable {
    * @param items   the member's items
    */
   public Member(String name, String email, String phone, int balance,
-      ArrayList<Item> items, ArrayList<Contract> contracts, int currentDay, String memberId) {
-    
+                ArrayList<Item> items, ArrayList<Contract> contracts, int currentDay, String memberId) {
+
     checkName(name);
     checkEmail(email);
     this.name = name;
     this.email = email;
     this.memberId = memberId;
- 
+
     this.phone = phone;
     this.balance = balance;
     this.items = new ArrayList<>(items);
@@ -60,27 +61,42 @@ public class Member implements Cloneable {
     }
   }
 
-  
+
   public void addCredits(int credits) {
     balance += credits;
   }
 
   /**
-  * Adds the specified item to the member's list of items.
-  * If the item's owner is the member, adds 200 credits to the member's balance.
-  *
-  * @param item the item to be added
-  */
+   * Adds the specified item to the member's list of items.
+   * If the item's owner is the member, adds 200 credits to the member's balance.
+   *
+   * @param item the item to be added
+   */
   public void addItem(Item item) {
     items.add(item);
     this.balance += 100;
+  }
+
+  /**
+   * Adds the specified item to the member's list of items.
+   * If the item's owner is the member, adds 200 credits to the member's balance.
+   */
+  public void addItem(String name, int price, String description, Category category, int day) {
+    List<Contract> contracts = new ArrayList<>();
+    boolean hasItemWithSameName = getItems().stream().map(Item::getName).anyMatch(name::equals);
+    if (hasItemWithSameName) {
+      throw new IllegalArgumentException("Item with name " + name + " already exists for member " + getName());
+    } else {
+      Item item = new Item(name, price, category, description, this, contracts, day);
+      addItem(item);
+    }
   }
 
 
   /**
    * Removes the specified item from the member's list of items.
    *
-   * @param item the item to be removed.
+   * @param item       the item to be removed.
    * @param currentDay the current day.
    */
   public void removeItem(Item item, int currentDay) {
@@ -146,18 +162,18 @@ public class Member implements Cloneable {
 
 
   /**
-  * Updates the member's name, email, and phone number.
-  * Throws an IllegalArgumentException if the name or email is invalid.
-  *
-  * @param name the new name of the member
-  * @param email the new email of the member
-  * @param phone the new phone number of the member
-  * @throws IllegalArgumentException if the name or email is invalid
-  */
+   * Updates the member's name, email, and phone number.
+   * Throws an IllegalArgumentException if the name or email is invalid.
+   *
+   * @param name  the new name of the member
+   * @param email the new email of the member
+   * @param phone the new phone number of the member
+   * @throws IllegalArgumentException if the name or email is invalid
+   */
   public void updateMemberInformation(String name, String email, String phone) {
     checkName(name);
     checkEmail(email);
-  
+
     this.name = name;
     this.email = email;
     this.phone = phone;
@@ -177,7 +193,7 @@ public class Member implements Cloneable {
     } catch (CloneNotSupportedException e) {
       throw new AssertionError(); // should not happen
     }
-    
+
   }
 
 
