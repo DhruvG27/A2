@@ -1,6 +1,5 @@
 package model;
 
-import com.google.gson.annotations.Expose;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -9,17 +8,11 @@ import java.util.List;
  * This is a class Javadoc comment.
  * Responsible for adding a member to the club.
  */
-public class Admin extends Member {
+public class Admin {
 
-  @Expose
   private List<Member> members = new ArrayList<Member>();
+  private ArrayList<String> ids = new ArrayList<String>();
   private int currentDay = 100;
-
-  public Admin(String name, String email, String phone, int balance,
-               ArrayList<Item> items, ArrayList<Contract> contracts,
-               String username, String password) {
-    super(name, email, phone, balance, items, contracts, null, username, password, Role.ADMIN);
-  }
 
   /**
    * This is a method Javadoc comment.
@@ -34,11 +27,10 @@ public class Admin extends Member {
    * @return the added member.
    */
   public Member addMember(String name, String email, String memberId, String phone,
-                          int balance, ArrayList<Item> items, ArrayList<Contract> contracts, String username,
-                          String password, Role role) {
+      int balance, ArrayList<Item> items, ArrayList<Contract> contracts) {
 
     validate(email, phone);
-    Member m = new Member(name, email, phone, balance, items, contracts, this, username, password, role);
+    Member m = new Member(name, email, phone, balance, items, contracts, currentDay, memberId);
     members.add(m);
     return m;
   }
@@ -51,7 +43,7 @@ public class Admin extends Member {
    */
   public Member addMember(Member m) {
     return addMember(m.getName(), m.getEmail(), m.getMemberId(), m.getPhone(), m.getBalance(),
-        m.getItems(), m.getContracts(), m.getUsername(), m.getPassword(), m.getRole());
+        m.getItems(), m.getContracts());
   }
 
 
@@ -67,28 +59,6 @@ public class Admin extends Member {
         throw new IllegalArgumentException("Email or phone already exists");
       }
     }
-  }
-
-
-  /**
-   * Login with username and password.
-   *
-   * @param username the username
-   * @param password the password to login
-   */
-  public Member login(String username, String password) {
-    if (getUsername() != null && getPassword() != null
-        && getUsername().equals(username) && getPassword().equals(password)) {
-      return this;
-    }
-
-    for (Member member : members) {
-      if (member.getUsername() != null && member.getPassword() != null
-          && member.getUsername().equals(username) && member.getPassword().equals(password)) {
-        return member;
-      }
-    }
-    return null;
   }
 
   public void removeMember(Member member) {
@@ -111,5 +81,27 @@ public class Admin extends Member {
 
   public void advanceTime() {
     currentDay++;
+  }
+
+
+  /**
+   * Generates a unique id for a member.
+   *
+   * @return the generated id
+   */
+  public String generateId() {
+    StringBuffer buf = new StringBuffer();
+    String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    for (int i = 0; i < 6; i++) {
+      int random = (int) (Math.random() * chars.length());
+      buf.append(chars.substring(random, random + 1));
+    }
+    String id = buf.toString();
+    if (ids.contains(id)) {
+      return generateId();
+    } else {
+      ids.add(id);
+      return id;
+    }
   }
 }

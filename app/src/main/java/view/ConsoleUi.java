@@ -10,7 +10,6 @@ import model.Category;
 import model.Contract;
 import model.Item;
 import model.Member;
-import model.Role;
 
 /**
  * The class for the console user interface.
@@ -21,7 +20,6 @@ public class ConsoleUi {
 
   public ConsoleUi() {
   }
-
 
   public void print(String message) {
     System.out.println(message);
@@ -39,13 +37,11 @@ public class ConsoleUi {
    * This is a method Javadoc comment.
    * Get the choice from the user.
    *
-   * @param prompt the prompt message.
    * @return the choice.
    */
-  public int getIntInput(String prompt) {
+  public int getIntInput() {
     while (true) {
       try {
-        print(prompt);
         String input = getInput();
 
         if (input.isEmpty()) {
@@ -150,9 +146,9 @@ public class ConsoleUi {
    * @param members the list of members.
    * @return the selected member.
    */
-  public Member selectMember(List<Member> members, String prompt) {
+  public Member selectMember(List<Member> members) {
     while (true) {
-      print(prompt);
+      print("Choose a member: ");
       for (int i = 0; i < members.size(); i++) {
         print("[" + (i + 1) + "] - " + members.get(i).getName());
       }
@@ -178,10 +174,9 @@ public class ConsoleUi {
    * method for selecting item when member has already been selected.
    *
    * @param member the member
-   * @param prompt the prompt to display to the user
    * @return the selected item
    */
-  public Item selectItem(Member member, String prompt) {
+  public Item selectItem(Member member) {
 
     while (true) {
       if (member != null) {
@@ -221,7 +216,6 @@ public class ConsoleUi {
         return null;
       }
 
-
     }
   }
 
@@ -238,7 +232,7 @@ public class ConsoleUi {
       if (!m.getItems().isEmpty()) {
         print("Items:");
         for (Item i : m.getItems()) {
-          if (i.getAvailable()) {
+          if (true) {
             print("- " + i.getName());
           }
 
@@ -268,6 +262,7 @@ public class ConsoleUi {
    * Print the Item full information.
    *
    * @param i the item
+   *
    */
   private void printItemFullInfo(Item i) {
     print("");
@@ -285,7 +280,6 @@ public class ConsoleUi {
 
   }
 
-
   /**
    * This is a class Javadoc comment.
    *
@@ -302,7 +296,7 @@ public class ConsoleUi {
 
     ArrayList<Item> items = new ArrayList<>();
     ArrayList<Contract> contracts = new ArrayList<>();
-    Member member = new Member(name, email, phone, 0, items, contracts, admin);
+    Member member = new Member(name, email, phone, 0, items, contracts, admin.getDay(), admin.generateId());
     print("Member " + name + " added!");
     return member;
   }
@@ -323,88 +317,62 @@ public class ConsoleUi {
 
   }
 
-
-  /**
-   * This is a method Javadoc comment.
-   * Print the contract details.
-   *
-   * @param contract the contract to print.
-   */
-  public void printContract(Contract contract) {
-    print("********* CONTRACT DETAILS *********");
-    print("Item: " + contract.getItem().getName());
-    print("Owner: " + contract.getOwner().getName());
-    print("Borrower: " + contract.getBorrower().getName());
-    print("Total cost: " + contract.getCost());
-    print("Start Date: " + contract.getStart());
-    print("End Date: " + contract.getEnd());
-    print("------------------------------------");
-  }
-
   /**
    * This is a method Javadoc comment.
    * Add the member to the ArrayList of Members
    *
    * @return the arraylist of members.
    */
-  public List<Member> hardcode(Admin admin) {
+  public List<Member> hardcode() {
+
+    Admin admin = new Admin();
 
     Member john = new Member("John", "john@gmail", "0721234567", 2500,
-        new ArrayList<Item>(), new ArrayList<Contract>(), admin, "johng", "johng1234", Role.MEMBER);
-    Item car = new Item("Volvo", 10, Category.VEHICLE, "Like new",
-        true, john, new ArrayList<Contract>(), admin);
+        new ArrayList<Item>(), new ArrayList<Contract>(), admin.getDay(), admin.generateId());
+    Item car = new Item("Volvo", 10, Category.VEHICLE, "Like new", john, new ArrayList<Contract>(), admin.getDay());
     john.addItem(car);
-    Item ps = new Item("Play Station", 20, Category.TOY, "Used",
-        false, john, new ArrayList<Contract>(), admin);
+    Item ps = new Item("Play Station", 20, Category.TOY, "Used", john, new ArrayList<Contract>(), admin.getDay());
     john.addItem(ps);
-    Item bicycle = new Item("Bicyle", 5, Category.SPORT, "New",
-        false, john, new ArrayList<Contract>(), admin);
+    Item bicycle = new Item("Bicyle", 5, Category.SPORT, "New", john, new ArrayList<Contract>(), admin.getDay());
     john.addItem(bicycle);
 
-
     Member jane = new Member("Jane", "jane@gmail", "071123456", 3000,
-        new ArrayList<Item>(), new ArrayList<Contract>(), admin, "jane", "jane1234", Role.MEMBER);
+        new ArrayList<Item>(), new ArrayList<Contract>(), admin.getDay(), admin.generateId());
     Item motorcycle = new Item("Motorcycle", 10, Category.VEHICLE,
-        "Like new", true, jane, new ArrayList<Contract>(), admin);
+        "Like new", jane, new ArrayList<Contract>(), admin.getDay());
     jane.addItem(motorcycle);
-    Item xbox = new Item("Xbox", 20, Category.TOY, "Used",
-        true, jane, new ArrayList<Contract>(), admin);
+    Item xbox = new Item("Xbox", 20, Category.TOY, "Used", jane, new ArrayList<Contract>(), admin.getDay());
     jane.addItem(xbox);
-    Item tennis = new Item("Tennis", 5, Category.SPORT, "New",
-        true, jane, new ArrayList<Contract>(), admin);
+    Item tennis = new Item("Tennis", 5, Category.SPORT, "New", jane, new ArrayList<Contract>(), admin.getDay());
     jane.addItem(tennis);
-    Contract c1 = new Contract(110, 112, john, jane, ps, 12);
+
+    Member mark = new Member("Mark", "mark@gmail", "071123457", 5000,
+        new ArrayList<Item>(), new ArrayList<Contract>(), admin.getDay(), admin.generateId());
+    Item boat = new Item("Boat", 10, Category.VEHICLE, "Like new", mark, new ArrayList<Contract>(), admin.getDay());
+    mark.addItem(boat);
+    Item football = new Item("Football", 5, Category.SPORT, "New", mark, new ArrayList<Contract>(), admin.getDay());
+    mark.addItem(football);
+
+    Member bob = new Member("Bob", "bob@gmail", "073120057", 1000,
+        new ArrayList<Item>(), new ArrayList<Contract>(), admin.getDay(), admin.generateId());
+    Item truck = new Item("Truck", 10, Category.VEHICLE, "Like new", bob, new ArrayList<Contract>(), admin.getDay());
+    bob.addItem(truck);
+    Item playstation = new Item("Playstation", 5, Category.TOY, "Used", bob, new ArrayList<Contract>(), admin.getDay());
+    bob.addItem(playstation);
+    Item basketball = new Item("Basketball", 7, Category.SPORT, "New", bob, new ArrayList<Contract>(), admin.getDay());
+    bob.addItem(basketball);
+
+    Contract c1 = new Contract(110, 112, john, jane, ps, admin.getDay());
     john.addContract(c1);
     ps.addContract(c1);
 
-
-    Member mark = new Member("Mark", "mark@gmail", "071123457", 5000,
-        new ArrayList<Item>(), new ArrayList<Contract>(), admin, "mark", "mark1234", Role.MEMBER);
-    Item boat = new Item("Boat", 10, Category.VEHICLE, "Like new",
-        true, mark, new ArrayList<Contract>(), admin);
-    mark.addItem(boat);
-    Item football = new Item("Football", 5, Category.SPORT, "New",
-        true, mark, new ArrayList<Contract>(), admin);
-    mark.addItem(football);
-    Contract c2 = new Contract(111, 125, john, mark, bicycle, 50);
+    Contract c2 = new Contract(190, 225, john, mark, bicycle, admin.getDay());
     john.addContract(c2);
     bicycle.addContract(c2);
 
+    Member alice = new Member("Alice", "alice@gmail.com", "071120057", 999999999,
+        new ArrayList<Item>(), new ArrayList<Contract>(), admin.getDay(), admin.generateId());
 
-    Member bob = new Member("Bob", "bob@gmail", "073120057", 1000,
-        new ArrayList<Item>(), new ArrayList<Contract>(), admin, "bob", "bob1234", Role.MEMBER);
-    Item truck = new Item("Truck", 10, Category.VEHICLE, "Like new",
-        true, bob, new ArrayList<Contract>(), admin);
-    bob.addItem(truck);
-    Item playstation = new Item("Playstation", 5, Category.TOY, "Used",
-        true, bob, new ArrayList<Contract>(), admin);
-    bob.addItem(playstation);
-    Item basketball = new Item("Basketball", 7, Category.SPORT, "New",
-        true, bob, new ArrayList<Contract>(), admin);
-    bob.addItem(basketball);
-
-    Member alice = new Member("Alice", "alice@gmail.com", "071120057", 3,
-        new ArrayList<Item>(), new ArrayList<Contract>(), admin, "alice", "alice1234", Role.MEMBER);
     admin.addMember(john);
     admin.addMember(bob);
     admin.addMember(alice);
@@ -412,18 +380,17 @@ public class ConsoleUi {
     admin.addMember(jane);
 
     return admin.getMembers();
-
   }
 
   /**
-   * This method to choose a category choice and returns the corresponding Category enum value.
+   * This method to choose a category choice and returns the corresponding
+   * Category enum value.
    *
-   * @param string the prompt message to display to the user
    * @return the Category enum value corresponding to the user's choice
    */
-  public Category getCategoryInput(String string) {
+  public Category getCategoryInput() {
     while (true) {
-      print(string);
+      print("Choose a category:");
       print("1 - Tool");
       print("2 - Vehicle");
       print("3 - Game");
@@ -465,5 +432,88 @@ public class ConsoleUi {
   public void printCurrentDay(Admin admin) {
     print("** Current day: " + admin.getDay() + " **");
 
+  }
+
+  public void printExiting() {
+    System.out.println("Exiting...");
+  }
+
+  public void printInvalidChoice() {
+    System.out.println("Invalid choice");
+  }
+
+  public void printBackToPrevMenu() {
+    System.out.println("Going back to previous menu...");
+  }
+
+  public String getPhone() {
+    print("Enter the phone number: ");
+    return getInput();
+  }
+
+  public String getEmail() {
+    print("Enter the email: ");
+    return getInput();
+  }
+
+  public String getName() {
+    print("Enter the name: ");
+    return getInput();
+  }
+
+  public int getPrice() {
+    print("Enter the price: ");
+    return getIntInput();
+  }
+
+  public String getDescription() {
+    print("Enter the description: ");
+    return getInput();
+  }
+
+  public Category getCategory() {
+    print("Enter the category: ");
+    return getCategoryInput();
+  }
+
+  public void printNoItem() {
+    print("No item found");
+  }
+
+  public void printStart() {
+    print("Enter the start date: ");
+  }
+
+  public void printEnd() {
+    print("Enter the end date: ");
+  }
+
+  public void printCantStartContract() {
+    print("You can't start the contract before the current day.");
+  }
+
+  public void contractCreated() {
+    print("Contract created!");
+    print("");
+  }
+
+  public void itemNotAvailable(String name) {
+    print("Item is not available.");
+  }
+
+  public void insuficientFunds() {
+    print("Insufficient funds.");
+  }
+
+  public void printSelectOwner() {
+    print("Select the owner of the item: ");
+  }
+
+  public void printItemCreated() {
+    print("Item created!");
+  }
+
+  public void printSelectBorrower() {
+    print("Select the borrower of the item: ");
   }
 }

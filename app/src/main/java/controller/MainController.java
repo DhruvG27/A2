@@ -2,7 +2,6 @@ package controller;
 
 import java.util.List;
 import model.Admin;
-import model.FileLoader;
 import model.Item;
 import model.Member;
 import view.ConsoleUi;
@@ -13,51 +12,26 @@ import view.MenuUi;
  * It takes the user input and run the selected option
  */
 public class MainController {
-  private FileLoader fileLoader;
-
-  public MainController(FileLoader fileLoader) {
-    this.fileLoader = fileLoader;
-  }
-
-  // MenuUi menu = new MenuUi();
 
   /**
    * Run the MainMenu.
    */
   public void run(Admin admin, ConsoleUi ui, MenuUi menu) {
-    Member loggedInMember = null;
-
-    System.out.println("Do you want to login? (y/n)");
-    if (menu.getInput().equals("y")) {
-      System.out.println("Please enter your username : ");
-      String username = menu.getInput();
-      System.out.println("Please enter your password : ");
-      String password = menu.getInput();
-
-      loggedInMember = admin.login(username, password);
-      if (loggedInMember != null) {
-        System.out.println("Welcome " + loggedInMember.getName());
-      } else {
-        System.out.println("Incorrect credentials. Please quit and try again");
-      }
-    }
-
     int choice = -1;
     while (choice != 0) {
       try {
         ui.printCurrentDay(admin);
-        menu.printMainMenu(loggedInMember);
+        menu.printMainMenu();
         choice = menu.getChoice();
         switch (choice) {
           case 0:
-            ui.print("Exiting...");
-            fileLoader.save(admin);
+            ui.printExiting();
             return;
           case 1:
-            memberMenu(admin, ui, menu, loggedInMember);
+            memberMenu(admin, ui, menu);
             break;
           case 2:
-            itemMenu(admin, ui, menu, loggedInMember);
+            itemMenu(admin, ui, menu);
             break;
           case 3:
             contractMenu(admin, ui, menu);
@@ -66,7 +40,7 @@ public class MainController {
             advanceDay(admin, ui, menu);
             break;
           default:
-            ui.print("Invalid choice");
+            ui.printInvalidChoice();
             break;
         }
       } catch (NumberFormatException e) {
@@ -82,7 +56,7 @@ public class MainController {
    * @param ui    the console ui.
    */
   public void advanceDay(Admin admin, ConsoleUi ui, MenuUi menu) {
-    int choice = -1;
+    int choice  = -1;
     while (choice != 0) {
       try {
         ui.printCurrentDay(admin);
@@ -90,17 +64,16 @@ public class MainController {
         choice = menu.getChoice();
         switch (choice) {
           case 0:
-            ui.print("Going back to main menu...");
+            ui.printBackToPrevMenu();
             return;
           case 1:
             // Advance day
-            ui.print("Advance day by 1");
-            AdminController adminctrl = new AdminController(fileLoader);
+            AdminController adminctrl = new AdminController();
             adminctrl.advanceDay(admin, ui);
-
+            
             break;
           default:
-            ui.print("Invalid choice");
+            ui.printInvalidChoice();
             break;
         }
       } catch (NumberFormatException e) {
@@ -112,46 +85,44 @@ public class MainController {
   /**
    * Run the member menu.
    *
-   * @param admin  the admin.
-   * @param ui     the console ui
-   * @param member the logged in member
+   * @param admin the admin.
+   * @param ui    the console ui
    */
-  public void memberMenu(Admin admin, ConsoleUi ui, MenuUi menu, Member member) {
+  public void memberMenu(Admin admin, ConsoleUi ui, MenuUi menu) {
 
     int choice = -1;
     while (choice != 0) {
       try {
-        menu.printMemberMenu(member);
+        menu.printMemberMenu();
         choice = menu.getChoice();
         switch (choice) {
           case 0:
-            ui.print("Going back to main menu...");
+            ui.printBackToPrevMenu();
             return;
 
           case 1:
             // List all members in a simple way
             ui.simpleListMember(admin.getMembers());
-            manageMember(admin, ui, menu, member);
+            manageMember(admin, ui, menu);
             break;
 
           case 2:
             // Create a member
             try {
-              controller.AdminController adminctrl = new controller.AdminController(fileLoader);
+              controller.AdminController adminctrl = new controller.AdminController();
               adminctrl.addNewMember(admin, ui);
             } catch (Exception e) {
               ui.printError();
-              memberMenu(admin, ui, menu, member);
+              memberMenu(admin, ui, menu);
             }
             break;
 
           case 3:
-            ui.print("\nList all members in a verbose way");
             ui.verboseListMember(admin.getMembers());
             break;
 
           default:
-            ui.print("Invalid choice");
+            ui.printInvalidChoice();
             break;
         }
       } catch (NumberFormatException e) {
@@ -163,17 +134,17 @@ public class MainController {
   /**
    * Manage the selected member.
    */
-  public void manageMember(Admin admin, ConsoleUi ui, MenuUi menu, Member loggedInMember) {
+  public void manageMember(Admin admin, ConsoleUi ui, MenuUi menu) {
     int choice = -1;
     while (choice != 0) {
       try {
-        menu.manageMemberMenu(loggedInMember);
+        menu.manageMemberMenu();
         choice = menu.getChoice();
 
         switch (choice) {
 
           case 0:
-            ui.print("Going back to member menu...");
+            ui.printBackToPrevMenu();
             return;
 
           case 1:
@@ -183,24 +154,30 @@ public class MainController {
 
           case 2:
             // Change a member's information
-            Member member = ui.selectMember(admin.getMembers(),
-                "Choose a member to change their information");
+            Member member = ui.selectMember(admin.getMembers());
 
-            AdminController adminctrl = new AdminController(fileLoader);
+            if (member == null) {
+              ui.printError();
+              break;
+            }
+
+            AdminController adminctrl = new AdminController();
             adminctrl.updateMemberInfo(admin, member, ui);
 
             break;
 
           case 3:
             // Delete a member
-            ui.print("Delete a member.");
-            Member membertodelete = ui.selectMember(admin.getMembers(),
-                "Choose a member to delete");
+            Member membertodelete = ui.selectMember(admin.getMembers());
+            if (membertodelete == null) {
+              ui.printError();
+              break;
+            }
             admin.removeMember(membertodelete);
             break;
 
           default:
-            System.out.println("Invalid choice");
+            ui.printInvalidChoice();
             break;
         }
       } catch (NumberFormatException e) {
@@ -210,10 +187,10 @@ public class MainController {
     }
   }
 
-  // maybe in main controller
+
   private void memberFullinfo(Admin admin, ConsoleUi ui) {
     List<Member> members = admin.getMembers();
-    Member member = ui.selectMember(members, "Choose a member for full information");
+    Member member = ui.selectMember(members);
     while (true) {
       try {
         ui.printMemberFullInfo(member);
@@ -233,35 +210,34 @@ public class MainController {
    * @param admin the admin.
    * @param ui    the console ui.
    */
-  public void itemMenu(Admin admin, ConsoleUi ui, MenuUi menu, Member loggedInMember) {
+  public void itemMenu(Admin admin, ConsoleUi ui, MenuUi menu) {
 
     int choice = -1;
     while (choice != 0) {
       try {
-        menu.printItemMenu(loggedInMember);
+        menu.printItemMenu();
         choice = menu.getChoice();
         switch (choice) {
 
           case 0:
-            ui.print("Going back to main menu...");
+            ui.printBackToPrevMenu();
             break;
 
           case 1:
-            // view item information
-            ui.print("View item information");
             ui.listMemberItems(admin);
             break;
 
           case 2:
-            // Create an item
-            ui.print("\nMember to create an item for: ");
             try {
               MemberController mmbrctrl = new MemberController();
-              mmbrctrl.addNewItem(admin, ui.selectMember(admin.getMembers(),
-                  "Choose the member to add the item"), ui);
+              Member member = ui.selectMember(admin.getMembers());
+              if (member == null) {
+                break;
+              }
+              mmbrctrl.addNewItem(admin, member, ui);
             } catch (Exception e) {
               ui.printError();
-              itemMenu(admin, ui, menu, loggedInMember);
+              itemMenu(admin, ui, menu);
             }
             break;
 
@@ -270,31 +246,36 @@ public class MainController {
             try {
 
               MemberController mmbrctrl = new MemberController();
-              Member member = ui.selectMember(admin.getMembers(),
-                  "Choose a member to change their item info: ");
-              Item item = ui.selectItem(member, "Choose the item to edit: ");
+              Member member = ui.selectMember(admin.getMembers());
+              if (member == null) {
+                break;
+              }
+              Item item = ui.selectItem(member);
+              if (item == null) {
+                break;
+              }
               mmbrctrl.updateItemInfo(item, ui);
 
             } catch (Exception e) {
               ui.printError();
-              itemMenu(admin, ui, menu, loggedInMember);
+              itemMenu(admin, ui, menu);
             }
             break;
 
           case 4:
-            // Delete Item ** check if the item is in a contract first.
-            ui.print("Delete Item");
-
+            // Delete item
             MemberController mmbrctrl = new MemberController();
-            Member member = ui.selectMember(admin.getMembers(),
-                "Choose a member to delete their item: ");
-            Item item = ui.selectItem(member, "Choose the item to delete: ");
+            Member member = ui.selectMember(admin.getMembers());
+            if (member == null) {
+              break;
+            }
+            Item item = ui.selectItem(member);
             mmbrctrl.removeItem(admin, member, item, ui);
-
+            
             break;
 
           default:
-            ui.print("Invalid choice");
+            ui.printInvalidChoice();
             break;
         }
       } catch (NumberFormatException e) {
@@ -322,20 +303,18 @@ public class MainController {
         choice = menu.getChoice();
         switch (choice) {
           case 0:
-            ui.print("Going back to main menu...");
+            ui.printBackToPrevMenu();
             return;
 
           case 1:
             // create a contract
-            ui.print("Create Contract!");
-
             ContractController ctr = new ContractController();
             ctr.newContract(admin, ui);
 
             break;
 
           default:
-            ui.print("Invalid choice");
+            ui.printInvalidChoice();
             break;
         }
       } catch (NumberFormatException e) {

@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-
 /**
  * Item class.
  */
@@ -14,7 +13,6 @@ public class Item implements Cloneable {
   private int price;
   private Category category;
   private String description;
-  private Boolean available;
   private int creation;
   private Member owner;
   private List<Contract> contracts = new ArrayList<>();
@@ -29,28 +27,17 @@ public class Item implements Cloneable {
    * @param owner       the owner of the item.
    */
 
-  // no quantity, take it out
-  public Item(String name, int price, Category category, String description,
-              Boolean available, Member owner, List<Contract> contracts, Admin admin) {
+  public Item(String name, int price, Category category, String description, Member owner, List<Contract> contracts,
+      int currentDay) {
     this.name = name;
     this.price = price;
     this.category = category;
     this.description = description;
-    this.available = available;
-    this.creation = admin.getDay();
+    this.creation = currentDay;
     this.owner = owner.clone();
     this.contracts = new ArrayList<>(contracts);
   }
 
-  /**
-   * Creates a copy of the given item.
-   *
-   * @param item the item to copy
-   * @return a new item with the same properties as the given item
-   */
-  public Item copy(Item item) {
-    return item.clone();
-  }
 
   public String getName() {
     return name;
@@ -68,12 +55,6 @@ public class Item implements Cloneable {
     return description;
   }
 
-
-  public Boolean getAvailable() {
-    return available;
-  }
-
-
   public int getCreation() {
     return creation;
   }
@@ -81,7 +62,6 @@ public class Item implements Cloneable {
   public Member getOwner() {
     return owner.clone();
   }
-
 
   public ArrayList<Contract> getContracts() {
     return new ArrayList<>(contracts);
@@ -91,38 +71,20 @@ public class Item implements Cloneable {
     contracts.add(contract);
   }
 
-
-  /**
-   * update availability of item.
-   *
-   * @param available the availability.
-   * @param admin     the admin.
-   */
-  public void updateAvailability(Boolean available, Admin admin) {
-    for (Contract contract : contracts) {
-      if (admin.getDay() < contract.getStart() || admin.getDay() > contract.getEnd()) {
-        this.available = true;
-      } else {
-        this.available = false;
-      }
-    }
-  }
-
   /**
    * check if item has contracts.
    *
-   * @param admin the admin.
+   * @param currentDay the current day.
    * @return true if item has contracts.
    */
-  public Boolean checkContracts(Admin admin) {
+  public Boolean checkContracts(int currentDay) {
     for (Contract contract : contracts) {
-      if (admin.getDay() < contract.getStart()) {
+      if (currentDay < contract.getStart()) {
         return true;
       }
     }
     return false;
   }
-
 
   /**
    * update availability of item.
@@ -134,11 +96,10 @@ public class Item implements Cloneable {
    * @param contracts2   for contracts
    */
   public void updateItem(String name2, int price2, String description2, Boolean available2,
-                         List<Contract> contracts2) {
+      List<Contract> contracts2) {
     this.name = name2;
     this.price = price2;
     this.description = description2;
-    this.available = available2;
     this.contracts = Collections.unmodifiableList(contracts2);
 
   }
@@ -158,5 +119,32 @@ public class Item implements Cloneable {
 
   public void updateOwner(Member owner) {
     this.owner = owner.clone();
+  }
+
+  /**
+   * check if item is available for the date range.
+   *
+   * @param start the start date.
+   * @param end   the end date.
+   * @return true if item is available.
+   */
+  public boolean checkRange(int start, int end) {
+
+    boolean ret = false;
+
+    if (contracts.isEmpty()) {
+      return true;
+    } else {
+      for (Contract contract : this.contracts) {
+        if (start < contract.getStart() && end < contract.getStart() || start > contract.getEnd()
+            && end > contract.getEnd()) {
+          ret = true;
+        } else {
+          ret = false;
+          break;
+        }
+      }
+      return ret;
+    }
   }
 }

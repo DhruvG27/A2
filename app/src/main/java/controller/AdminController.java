@@ -3,7 +3,6 @@ package controller;
 import java.util.ArrayList;
 import java.util.List;
 import model.Admin;
-import model.FileLoader;
 import model.Member;
 import view.ConsoleUi;
 
@@ -11,11 +10,6 @@ import view.ConsoleUi;
  * This is a class Javadoc comment.
  */
 public class AdminController {
-  private final FileLoader fileLoader;
-
-  public AdminController(FileLoader fileLoader) {
-    this.fileLoader = fileLoader;
-  }
 
   /**
    * This is a method a javadoc comment.
@@ -31,19 +25,17 @@ public class AdminController {
    * method to add member.
    *
    * @param admin as admin
-   * @param ui    as ui
+   * @param ui as ui
    */
   public void addMember(Admin admin, ConsoleUi ui) {
-    Admin savedAdmin = fileLoader.fetch();
-    List<Member> members = ui.hardcode(admin);
-    if (savedAdmin != null) {
-      members = savedAdmin.getMembers();
-    }
+
+    List<Member> members = ui.hardcode();
     ui.printAddMember();
 
     for (Member m : members) {
-      ui.printMemberAdded(m);
-
+      Member addedMember = admin.addMember(m);
+      ui.printMemberAdded(addedMember);
+      
     }
   }
 
@@ -51,21 +43,21 @@ public class AdminController {
    * Adds a new member to the system.
    *
    * @param admin the admin
-   * @param ui    the Console Ui
+   * @param ui the Console Ui
    */
   public void addNewMember(Admin admin, ConsoleUi ui) {
 
     try {
-      String name = ui.getStringInput("Enter name: ");
-      String email = ui.getStringInput("Enter email: ");
-      String phone = ui.getStringInput("Enter phone: ");
+      String name = ui.getName();
+      String email = ui.getEmail();
+      String phone = ui.getPhone();
       int balance = 0;
 
-      Member member = new Member(name, email, phone, balance, new ArrayList<>(),
-          new ArrayList<>(), admin);
+      Member member = new Member(name, email, phone, balance, new ArrayList<>(), 
+                      new ArrayList<>(), admin.getDay(), admin.generateId());
       admin.addMember(member);
     } catch (Exception e) {
-      ui.print("Invalid input, try again");
+      ui.printInvalidChoice();
     }
   }
 
@@ -79,16 +71,16 @@ public class AdminController {
    */
   public void updateMemberInfo(Admin admin, Member member, ConsoleUi ui) {
 
-    String name = ui.getStringInput("Enter name: ");
-    String email = ui.getStringInput("Enter email: ");
-    String phone = ui.getStringInput("Enter phone: ");
+    String name = ui.getName();
+    String email = ui.getEmail();
+    String phone = ui.getPhone();
 
     try {
 
       admin.updateMemberInformation(member, name, email, phone);
 
     } catch (Exception e) {
-      ui.print("Invalid input, try again");
+      ui.printInvalidChoice();
       updateMemberInfo(admin, member, ui);
     }
 

@@ -22,14 +22,13 @@ public class MemberController {
    */
   public void addNewItem(Admin admin, Member m, ConsoleUi ui) {
 
-    String name = ui.getStringInput("Enter item name: ");
-    int price = ui.getIntInput("Enter item price: ");
-    String description = ui.getStringInput("Enter item description: ");
-    Category category = ui.getCategoryInput("Enter item category: ");
-    Boolean available = true;
+    String name = ui.getName();
+    int price = ui.getPrice();
+    String description = ui.getDescription();
+    Category category = ui.getCategory();
     List<Contract> contracts = new ArrayList<>();
 
-    Item item = new Item(name, price, category, description, available, m, contracts, admin);
+    Item item = new Item(name, price, category, description, m, contracts, admin.getDay());
     m.addItem(item);
   }
 
@@ -42,16 +41,16 @@ public class MemberController {
    */
   public void updateItemInfo(Item item, ConsoleUi ui) {
 
-    String name = ui.getStringInput("Enter item's new name: ");
-    int price = ui.getIntInput("Enter item's new price: ");
-    String description = ui.getStringInput("Enter item's new description: ");
+    String name = ui.getName();
+    int price = ui.getPrice();
+    String description = ui.getDescription();
     Boolean available = true;
     List<Contract> contracts = new ArrayList<>();
 
     try {
       item.updateItem(name, price, description, available, contracts);
     } catch (Exception e) {
-      ui.print("Invalid input, try again");
+      ui.printInvalidChoice();
     }
   }
 
@@ -64,10 +63,10 @@ public class MemberController {
    */
   public void removeItem(Admin admin, Member member, Item selectItem, ConsoleUi ui) {
     try {
-      member.removeItem(selectItem, admin);
-      ui.print(selectItem.getName() + " has been removed");
+      member.removeItem(selectItem, admin.getDay());
+      ui.print(selectItem.getName());
     } catch (Exception e) {
-      ui.print("Item on contract can't be deleted");
+      ui.print(e.getMessage());
     }
   }
 }
