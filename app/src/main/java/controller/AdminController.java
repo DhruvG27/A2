@@ -18,16 +18,6 @@ public class AdminController {
    * @param ui    the Console Ui
    */
   public void hardcode(Admin admin, ConsoleUi ui) {
-    addMember(admin, ui);
-  }
-
-  /**
-   * method to add member.
-   *
-   * @param admin as admin
-   * @param ui as ui
-   */
-  public void addMember(Admin admin, ConsoleUi ui) {
     ui.hardcode(admin);
   }
 
