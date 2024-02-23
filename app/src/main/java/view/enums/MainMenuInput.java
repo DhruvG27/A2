@@ -4,20 +4,19 @@ package view.enums;
  * enum for menu options.
  */
 public enum MainMenuInput {
-  MEMBER_MENU("1"),
-  PRINT("0"),
-  ITEM_MENU("2"),
-  CONTRACT_MENU("3"),
-  ADVANCE_DAY("4"),
-  QUIT("5");
+  MEMBER_MENU(1),
+  ITEM_MENU(2),
+  CONTRACT_MENU(3),
+  ADVANCE_DAY(4),
+  QUIT(0);
 
-  private String value;
+  private int value;
 
-  MainMenuInput(String value) {
+  MainMenuInput(int value) {
     this.value = value;
   }
 
-  public String getValue() {
+  public int getValue() {
     return value;
   }
 
@@ -27,9 +26,9 @@ public enum MainMenuInput {
    * @param inputChar input value
    * @return char
    */
-  public static MainMenuInput fromString(String inputChar) {
+  public static MainMenuInput fromValue(int inputChar) {
     for (MainMenuInput input : values()) {
-      if (input.getValue().equals(inputChar)) {
+      if (input.getValue() == inputChar) {
         return input;
       }
     }

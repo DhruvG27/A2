@@ -26,10 +26,6 @@ public class ConsoleUi {
     System.out.println(message);
   }
 
-  public void input(String message) {
-    System.out.print(message);
-  }
-
   private String getInput() {
     return scan.nextLine();
   }
@@ -65,25 +61,6 @@ public class ConsoleUi {
     }
   }
 
-  /**
-   * This is a method Javadoc comment.
-   * Get the choice from the user.
-   *
-   * @param prompt the prompt message.
-   * @return the choice.
-   */
-  public String getStringInput(String prompt) {
-    while (true) {
-      print(prompt);
-      String input = getInput();
-      if (Utf8.isWellFormed(input.getBytes(Charset.forName("UTF-8"))) || input.isEmpty()) {
-        return input;
-      } else {
-        print("Invalid input, enter a string!");
-      }
-    }
-  }
-
   public void printAddMember() {
     print("\nThe Members:");
   }
@@ -98,12 +75,7 @@ public class ConsoleUi {
   }
 
   public void printMemberAdded(Member m) {
-    printMember(m, " added");
-  }
-
-  public void printMemberAddMemberFailed(Member m) {
-    printMember(m, " Not added");
-    print("");
+    printMember(m, " added.");
   }
 
   /**
@@ -132,15 +104,6 @@ public class ConsoleUi {
   }
 
   /**
-   * Print the member name.
-   *
-   * @param m the member.
-   */
-  public void printMemberName(Member m) {
-    print(m.getName());
-  }
-
-  /**
    * This is a method Javadoc comment.
    * Select a member from the list.
    *
@@ -154,7 +117,7 @@ public class ConsoleUi {
         print("[" + (i + 1) + "] - " + members.get(i).getName());
       }
       print("[0] - Cancel");
-      input("Enter your choice: ");
+      System.out.print("Enter your choice: ");
       String choice = getInput();
       try {
         int index = Integer.parseInt(choice) - 1;
@@ -178,7 +141,6 @@ public class ConsoleUi {
    * @return the selected item
    */
   public Item selectItem(Member member) {
-
     while (true) {
       if (member != null) {
         if (member.getItems() == null || member.getItems().isEmpty()) {
@@ -194,7 +156,7 @@ public class ConsoleUi {
 
           print(MemberUserInput.CANCEL + " - Cancel");
 
-          input("Enter your choice: ");
+          System.out.print("Enter your choice: ");
 
           String choice = getInput();
 
@@ -216,7 +178,6 @@ public class ConsoleUi {
         print("No member selected");
         return null;
       }
-
     }
   }
 
@@ -281,27 +242,6 @@ public class ConsoleUi {
   }
 
   /**
-   * This is a class Javadoc comment.
-   *
-   * @return the created Member.
-   */
-  public Member printCreateMember(Admin admin) {
-    print("Create a new member");
-    input("Enter the member name: ");
-    String name = getInput();
-    input("Enter the member email: ");
-    String email = getInput();
-    input("Enter the phone: ");
-    String phone = getInput();
-
-    ArrayList<Item> items = new ArrayList<>();
-    ArrayList<Contract> contracts = new ArrayList<>();
-    Member member = new Member(name, email, phone, 0, items, contracts, admin.getDay(), admin.generateId());
-    print("Member " + name + " added!");
-    return member;
-  }
-
-  /**
    * This is a method Javadoc comment.
    * Print the list of items.
    *
@@ -323,10 +263,7 @@ public class ConsoleUi {
    *
    * @return the arraylist of members.
    */
-  public List<Member> hardcode() {
-
-    Admin admin = new Admin();
-
+  public List<Member> hardcode(Admin admin) {
     Member john = new Member("John", "john@gmail", "0721234567", 2500,
         new ArrayList<Item>(), new ArrayList<Contract>(), admin.getDay(), admin.generateId());
     Item car = new Item("Volvo", 10, Category.VEHICLE, "Like new", john, new ArrayList<Contract>(), admin.getDay());
@@ -379,6 +316,13 @@ public class ConsoleUi {
     admin.addMember(mark);
     admin.addMember(jane);
 
+    printAddMember();
+    printMemberAdded(john);
+    printMemberAdded(bob);
+    printMemberAdded(alice);
+    printMemberAdded(mark);
+    printMemberAdded(jane);
+
     return admin.getMembers();
   }
 
@@ -388,7 +332,7 @@ public class ConsoleUi {
    *
    * @return the Category enum value corresponding to the user's choice
    */
-  public Category getCategoryInput() {
+  private Category getCategoryInput() {
     while (true) {
       print("Choose a category:");
       print("1 - Tool");
@@ -397,7 +341,7 @@ public class ConsoleUi {
       print("4 - Toy");
       print("5 - Sport");
       print("6 - Other");
-      input("Enter your choice: ");
+      System.out.print("Enter your choice: ");
       String choice = getInput();
       try {
         int index = Integer.parseInt(choice);
@@ -476,20 +420,12 @@ public class ConsoleUi {
     return getCategoryInput();
   }
 
-  public void printNoItem() {
-    print("No item found");
-  }
-
   public void printStart() {
     print("Enter the start date: ");
   }
 
   public void printEnd() {
     print("Enter the end date: ");
-  }
-
-  public void printCantStartContract() {
-    print("You can't start the contract before the current day.");
   }
 
   public void contractCreated() {
@@ -501,17 +437,10 @@ public class ConsoleUi {
     print("Item is not available.");
   }
 
-  public void insuficientFunds() {
-    print("Insufficient funds.");
-  }
-
   public void printSelectOwner() {
     print("Select the owner of the item: ");
   }
 
-  public void printItemCreated() {
-    print("Item created!");
-  }
 
   public void printSelectBorrower() {
     print("Select the borrower of the item: ");

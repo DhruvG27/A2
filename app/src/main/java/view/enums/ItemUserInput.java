@@ -4,19 +4,19 @@ package view.enums;
  * enum for menu options.
  */
 public enum ItemUserInput {
-  LIST_ITEMS("1"),
-  CREATE_ITEM("2"),
-  CHANGE_ITEM_INFO("3"),
-  DELETE_ITEM("4"),
-  PREV_MENU("0");
+  LIST_ITEMS(1),
+  CREATE_ITEM(2),
+  CHANGE_ITEM_INFO(3),
+  DELETE_ITEM(4),
+  PREV_MENU(0);
 
-  private String value;
+  private int value;
 
-  ItemUserInput(String value) {
+  ItemUserInput(int value) {
     this.value = value;
   }
 
-  public String getValue() {
+  public int getValue() {
     return value;
   }
 
@@ -26,9 +26,9 @@ public enum ItemUserInput {
    * @param inputChar input value
    * @return char
    */
-  public static ItemUserInput fromString(String inputChar) {
+  public static ItemUserInput fromValue(int inputChar) {
     for (ItemUserInput input : values()) {
-      if (input.getValue().equals(inputChar)) {
+      if (input.getValue() == inputChar) {
         return input;
       }
     }

@@ -4,31 +4,31 @@ package view.enums;
  * enum for menu options.
  */
 public enum AdvanceDayInput {
-  PREV_MENU("0"),
-  ADVANCE_DAY("1");
+  PREV_MENU(0),
+  ADVANCE_DAY(1);
 
-  private String value;
+  private int value;
 
-  AdvanceDayInput(String value) {
+  AdvanceDayInput(int value) {
     this.value = value;
   }
 
-  public String getValue() {
+  public int getValue() {
     return value;
   }
 
   /**
    * Checking Inout.
    *
-   * @param inputChar input value
+   * @param value input value
    * @return char
    */
-  public static AdvanceDayInput fromString(String inputChar) {
+  public static AdvanceDayInput fromValue(int value) {
     for (AdvanceDayInput input : values()) {
-      if (input.getValue().equals(inputChar)) {
+      if (input.getValue() == value) {
         return input;
       }
     }
-    throw new IllegalArgumentException("Invalid input: " + inputChar);
+    throw new IllegalArgumentException("Invalid input: " + value);
   }
 }

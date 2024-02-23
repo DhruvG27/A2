@@ -4,33 +4,33 @@ package view.enums;
  * enum for menu options.
  */
 public enum ManageMemberUserInput {
-  MEMBER_FULL_INFO("1"),
-  CANCEL("0"),
-  UPDATE_MEMBER_INFO("2"),
-  DELETE_MEMBER("3"), RETURN("0");
+  MEMBER_FULL_INFO(1),
+  UPDATE_MEMBER_INFO(2),
+  DELETE_MEMBER(3),
+  RETURN(0);
 
-  private String value;
+  private int value;
 
-  ManageMemberUserInput(String value) {
+  ManageMemberUserInput(int value) {
     this.value = value;
   }
 
-  public String getValue() {
+  public int getValue() {
     return value;
   }
 
   /**
    * Checking Inout.
    *
-   * @param inputChar input value
+   * @param value input value
    * @return char
    */
-  public static ManageMemberUserInput fromString(String inputChar) {
+  public static ManageMemberUserInput fromValue(int value) {
     for (ManageMemberUserInput input : values()) {
-      if (input.getValue().equals(inputChar)) {
+      if (input.getValue() == value) {
         return input;
       }
     }
-    throw new IllegalArgumentException("Invalid input: " + inputChar);
+    throw new IllegalArgumentException("Invalid input: " + value);
   }
 }

@@ -45,8 +45,6 @@ public class Member implements Cloneable {
   }
 
 
-
-
   private void checkName(String name) {
     if ("".equals(name) || name.length() < 2) {
       throw new IllegalArgumentException("Name can not be empty or less than 2 characters");
@@ -157,7 +155,6 @@ public class Member implements Cloneable {
   * @throws IllegalArgumentException if the name or email is invalid
   */
   public void updateMemberInformation(String name, String email, String phone) {
-    
     checkName(name);
     checkEmail(email);
   

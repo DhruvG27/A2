@@ -4,6 +4,7 @@ package controller;
 import model.Admin;
 import view.ConsoleUi;
 import view.MenuUi;
+import view.MenuView;
 
 /**
  * Responsible for starting the application.
@@ -23,7 +24,7 @@ public class App {
     adminctrl.hardcode(admin, ui);
 
     MainController mc = new MainController();
-    MenuUi menu = new MenuUi();
+    MenuView menu =  new MenuUi(); //new SwedishMenuUi();
     mc.run(admin, ui, menu);
   }
 }

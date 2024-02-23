@@ -10,8 +10,8 @@ import java.util.List;
  */
 public class Admin {
 
-  private List<Member> members = new ArrayList<Member>();
-  private ArrayList<String> ids = new ArrayList<String>();
+  private final List<Member> members = new ArrayList<Member>();
+  private final ArrayList<String> ids = new ArrayList<String>();
   private int currentDay = 100;
 
   /**
@@ -24,28 +24,35 @@ public class Admin {
    * @param memberId the member's Id
    * @param phone    the member's phone number
    * @param balance  the member's balance
-   * @return the added member.
    */
-  public Member addMember(String name, String email, String memberId, String phone,
-      int balance, ArrayList<Item> items, ArrayList<Contract> contracts) {
+  public void addMember(String name, String email, String memberId, String phone,
+                        int balance, ArrayList<Item> items, ArrayList<Contract> contracts) {
 
     validate(email, phone);
     Member m = new Member(name, email, phone, balance, items, contracts, currentDay, memberId);
     members.add(m);
-    return m;
   }
 
   /**
    * Adds a member to the club using the provided Member object.
    *
    * @param m the Member object to add
-   * @return the added member
    */
-  public Member addMember(Member m) {
-    return addMember(m.getName(), m.getEmail(), m.getMemberId(), m.getPhone(), m.getBalance(),
+  public void addMember(Member m) {
+    addMember(m.getName(), m.getEmail(), m.getMemberId(), m.getPhone(), m.getBalance(),
         m.getItems(), m.getContracts());
   }
 
+  /**
+   * Adds a member to the club using the provided Member object.
+   *
+   * @param name  the Member name
+   * @param email the Member email
+   * @param phone the Member phone
+   */
+  public void addMember(String name, String email, String phone) {
+    addMember(name, email, generateId(), phone, 0, new ArrayList<>(), new ArrayList<>());
+  }
 
   /**
    * Checks if the email and phone number are unique.
@@ -69,7 +76,6 @@ public class Admin {
     return currentDay;
   }
 
-
   public List<Member> getMembers() {
     return Collections.unmodifiableList(members);
   }
@@ -82,7 +88,6 @@ public class Admin {
   public void advanceTime() {
     currentDay++;
   }
-
 
   /**
    * Generates a unique id for a member.

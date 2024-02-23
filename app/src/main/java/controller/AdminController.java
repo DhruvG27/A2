@@ -28,15 +28,7 @@ public class AdminController {
    * @param ui as ui
    */
   public void addMember(Admin admin, ConsoleUi ui) {
-
-    List<Member> members = ui.hardcode();
-    ui.printAddMember();
-
-    for (Member m : members) {
-      Member addedMember = admin.addMember(m);
-      ui.printMemberAdded(addedMember);
-      
-    }
+    ui.hardcode(admin);
   }
 
   /**
@@ -46,16 +38,11 @@ public class AdminController {
    * @param ui the Console Ui
    */
   public void addNewMember(Admin admin, ConsoleUi ui) {
-
     try {
       String name = ui.getName();
       String email = ui.getEmail();
       String phone = ui.getPhone();
-      int balance = 0;
-
-      Member member = new Member(name, email, phone, balance, new ArrayList<>(), 
-                      new ArrayList<>(), admin.getDay(), admin.generateId());
-      admin.addMember(member);
+      admin.addMember(name, email, phone);
     } catch (Exception e) {
       ui.printInvalidChoice();
     }
@@ -70,15 +57,12 @@ public class AdminController {
    * @param ui     the Console Ui
    */
   public void updateMemberInfo(Admin admin, Member member, ConsoleUi ui) {
-
     String name = ui.getName();
     String email = ui.getEmail();
     String phone = ui.getPhone();
 
     try {
-
       admin.updateMemberInformation(member, name, email, phone);
-
     } catch (Exception e) {
       ui.printInvalidChoice();
       updateMemberInfo(admin, member, ui);

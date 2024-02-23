@@ -4,31 +4,31 @@ package view.enums;
  * enum for menu options.
  */
 public enum ContractMenuUserInput {
-  CREATE_CONTRACT("1"),
-  PREV_MENU("0");
+  CREATE_CONTRACT(1),
+  PREV_MENU(0);
 
-  private String value;
+  private int value;
 
-  ContractMenuUserInput(String value) {
+  ContractMenuUserInput(int value) {
     this.value = value;
   }
 
-  public String getValue() {
+  public int getValue() {
     return value;
   }
 
   /**
    * Checking Inout.
    *
-   * @param inputChar input value
+   * @param value input value
    * @return char
    */
-  public static ContractMenuUserInput fromString(String inputChar) {
+  public static ContractMenuUserInput fromValue(int value) {
     for (ContractMenuUserInput input : values()) {
-      if (input.getValue().equals(inputChar)) {
+      if (input.getValue() == value) {
         return input;
       }
     }
-    throw new IllegalArgumentException("Invalid input: " + inputChar);
+    throw new IllegalArgumentException("Invalid input: " + value);
   }
 }
