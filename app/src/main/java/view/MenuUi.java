@@ -1,24 +1,51 @@
 package view;
 
 import java.util.Scanner;
+import view.enums.AdvanceDayInput;
+import view.enums.ContractMenuUserInput;
+import view.enums.ItemUserInput;
+import view.enums.MainMenuInput;
+import view.enums.ManageMemberUserInput;
+import view.enums.MemberUserInput;
 
 /**
  * This is a class Javadoc comment.
  * It prints the differents Menu to manage the lending system.
  */
-public class MenuUi {
-
+public class MenuUi implements View {
   Scanner scan = new Scanner(System.in, "UTF-8");
+
+  private String getChoice() {
+    return scan.nextLine();
+  }
 
   /**
    * Get the choice from the user.
    */
-  public int getChoice() {
-    String out = scan.nextLine();
-    int number = Integer.parseInt(out);
-    return number;
+  public MainMenuInput getMainMenuChoice() {
+    return MainMenuInput.fromString(getChoice());
   }
-  
+
+  public AdvanceDayInput getAdvanceDayMenuChoice() {
+    return AdvanceDayInput.fromString(getChoice());
+  }
+
+  public MemberUserInput getMemberUserMenuChoice() {
+    return MemberUserInput.fromString(getChoice());
+  }
+
+  public ItemUserInput getItemMenuChoice() {
+    return ItemUserInput.fromString(getChoice());
+  }
+
+  public ManageMemberUserInput getManageMemberUserMenuChoice() {
+    return ManageMemberUserInput.fromString(getChoice());
+  }
+
+  public ContractMenuUserInput getContractMenuUserInput() {
+    return ContractMenuUserInput.fromString(getChoice());
+  }
+
   /**
    * This is a Method Javadoc comment.
    * it prints the member Menu
@@ -27,10 +54,10 @@ public class MenuUi {
     //clear();
     System.out.println();
     System.out.println("============ Member Menu ==============");
-    System.out.println("[1] - List all Members in a simple way");
-    System.out.println("[2] - Create a member");
-    System.out.println("[3] - List all members in a verbose way");
-    System.out.println("[0] - Return to Main Menu");
+    System.out.println(MemberUserInput.LIST_MEMBERS + " - List all Members in a simple way");
+    System.out.println(MemberUserInput.CREATE_MEMBER + " - Create a member");
+    System.out.println(MemberUserInput.LIST_MEMBERS_DETAIL + " - List all members in a verbose way");
+    System.out.println(MemberUserInput.CANCEL + " - Return to Main Menu");
     System.out.println();
     System.out.print("Enter your choice: ");
   }

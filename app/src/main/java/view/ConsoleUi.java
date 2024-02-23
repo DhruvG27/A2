@@ -10,6 +10,7 @@ import model.Category;
 import model.Contract;
 import model.Item;
 import model.Member;
+import view.enums.MemberUserInput;
 
 /**
  * The class for the console user interface.
@@ -191,7 +192,7 @@ public class ConsoleUi {
             print("[" + (i + 1) + "] - " + member.getItems().get(i).getName());
           }
 
-          print("[0] - Cancel");
+          print(MemberUserInput.CANCEL + " - Cancel");
 
           input("Enter your choice: ");
 
@@ -262,7 +263,6 @@ public class ConsoleUi {
    * Print the Item full information.
    *
    * @param i the item
-   *
    */
   private void printItemFullInfo(Item i) {
     print("");
