@@ -21,15 +21,19 @@ public class MemberController {
    * @param ui the Console Ui
    */
   public void addNewItem(Admin admin, Member m, ConsoleUi ui) {
-
     String name = ui.getName();
     int price = ui.getPrice();
     String description = ui.getDescription();
     Category category = ui.getCategory();
     List<Contract> contracts = new ArrayList<>();
 
-    Item item = new Item(name, price, category, description, m, contracts, admin.getDay());
-    m.addItem(item);
+    boolean hasItemWithSameName = m.getItems().stream().map(Item::getName).anyMatch(name::equals);
+    if (hasItemWithSameName) {
+      System.out.print("Item with name " + name + " already exists for member " + m.getName());
+    } else {
+      Item item = new Item(name, price, category, description, m, contracts, admin.getDay());
+      m.addItem(item);
+    }
   }
 
 
@@ -37,7 +41,7 @@ public class MemberController {
    * This method updates the information of an item.
    *
    * @param item the item to be updated
-   * @param ui the Console Ui
+   * @param ui   the Console Ui
    */
   public void updateItemInfo(Item item, ConsoleUi ui) {
 
@@ -59,7 +63,7 @@ public class MemberController {
    * This method removes an item from a member's list of items.
    *
    * @param selectItem the item to be removed
-   * @param ui the Console Ui
+   * @param ui         the Console Ui
    */
   public void removeItem(Admin admin, Member member, Item selectItem, ConsoleUi ui) {
     try {
