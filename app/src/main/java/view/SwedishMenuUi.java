@@ -13,6 +13,10 @@ import view.enums.MemberUserInput;
  */
 public class SwedishMenuUi implements MenuUi {
 
+  public MainMenuInput getMainMenuChoice() {
+    return MainMenuInput.fromSwedishChoice(getChoice());
+  }
+
   /**
    * This is a Method Javadoc comment.
    * It prints the Main Menu
@@ -20,11 +24,11 @@ public class SwedishMenuUi implements MenuUi {
   public void printMainMenu() {
     System.out.println();
     System.out.println("====== Huvudmeny ======");
-    System.out.println(MainMenuInput.MEMBER_MENU.getValue() + " - Medlemsmeny");
-    System.out.println(MainMenuInput.ITEM_MENU.getValue() + " - Objektmeny");
-    System.out.println(MainMenuInput.CONTRACT_MENU.getValue() + " - Kontraktsmeny");
-    System.out.println(MainMenuInput.ADVANCE_DAY.getValue() + " - Avancerad tid");
-    System.out.println(MainMenuInput.QUIT.getValue() + " - Utgång");
+    System.out.println(MainMenuInput.MEMBER_MENU.getSwedishValue() + " - Medlemsmeny");
+    System.out.println(MainMenuInput.ITEM_MENU.getSwedishValue() + " - Objektmeny");
+    System.out.println(MainMenuInput.CONTRACT_MENU.getSwedishValue() + " - Kontraktsmeny");
+    System.out.println(MainMenuInput.ADVANCE_DAY.getSwedishValue() + " - Avancerad tid");
+    System.out.println(MainMenuInput.QUIT.getSwedishValue() + " - Utgång");
     System.out.println();
     System.out.print("Ange ditt val: ");
   }
@@ -104,5 +108,9 @@ public class SwedishMenuUi implements MenuUi {
     System.out.println();
     System.out.print("Ange ditt val: ");
     System.out.println();
+  }
+
+  private String getChoice() {
+    return scan.nextLine();
   }
 }

@@ -186,7 +186,7 @@ public class MainController {
 
   private void memberFullInfo(Admin admin, ConsoleUi ui) {
     List<Member> members = admin.getMembers();
-    Member member = ui.selectMember(members);
+    Member member = ui. selectMember(members);
     while (true) {
       try {
         ui.printMemberFullInfo(member);

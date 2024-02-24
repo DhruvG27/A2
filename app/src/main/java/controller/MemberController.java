@@ -27,7 +27,6 @@ public class MemberController {
     } catch (Exception e) {
       ui.print(e.getMessage());
     }
-
   }
 
 
