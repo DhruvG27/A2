@@ -19,18 +19,18 @@ This repository contains the Stuff Lending System, an application that allows us
 
 ## View
 1. ConsoleUi
-2. ConsoleView
-3. SwedishConsole
-4. MenuView
-5. EnglishMenuUi
-6. SwedishMenu
-7. Enums
+2. EnglishConsoleUi
+3. SwedishConsoleUi
+4. AbstractConsoleUi
+5. MenuUi
+6. EnglishMenuUi
+7. SwedishMenu
+8. Enums
 
 ## Controller
 1. ContractController
-2. ItemController
-3. MemberController
-4. AdminController
-5. MainController
-6. App
+2. MemberController
+3. AdminController
+4. MainController
+5. App
 

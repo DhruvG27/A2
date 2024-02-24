@@ -10,8 +10,9 @@ import view.enums.MemberUserInput;
 
 /**
  * Encapsulates the generic view functionality.
+ * The view has a default language english, which can be overriden with specific languages
  */
-public interface MenuView {
+public interface MenuUi {
   Scanner scan = new Scanner(System.in);
 
   default MainMenuInput getMainMenuChoice() {

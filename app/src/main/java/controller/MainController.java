@@ -7,8 +7,8 @@ import java.util.List;
 import model.Admin;
 import model.Item;
 import model.Member;
-import view.ConsoleView;
-import view.MenuView;
+import view.ConsoleUi;
+import view.MenuUi;
 import view.enums.AdvanceDayInput;
 import view.enums.ContractMenuUserInput;
 import view.enums.ItemUserInput;
@@ -25,7 +25,7 @@ public class MainController {
   /**
    * Run the MainMenu.
    */
-  public void run(Admin admin, ConsoleView ui, MenuView menu) {
+  public void run(Admin admin, ConsoleUi ui, MenuUi menu) {
     try {
       MainMenuInput choice;
       do {
@@ -64,7 +64,7 @@ public class MainController {
    * @param admin the admin.
    * @param ui    the console ui.
    */
-  public void advanceDay(Admin admin, ConsoleView ui, MenuView menu) {
+  public void advanceDay(Admin admin, ConsoleUi ui, MenuUi menu) {
     try {
       AdvanceDayInput choice;
       do {
@@ -89,7 +89,7 @@ public class MainController {
    * @param admin the admin.
    * @param ui    the console ui
    */
-  public void memberMenu(Admin admin, ConsoleView ui, MenuView menu) {
+  private void memberMenu(Admin admin, ConsoleUi ui, MenuUi menu) {
     try {
       MemberUserInput choice;
       do {
@@ -138,7 +138,7 @@ public class MainController {
   /**
    * Manage the selected member.
    */
-  public void manageMember(Admin admin, ConsoleView ui, MenuView menu) {
+  private void manageMember(Admin admin, ConsoleUi ui, MenuUi menu) {
     try {
       ManageMemberUserInput choice;
       do {
@@ -184,7 +184,7 @@ public class MainController {
   }
 
 
-  private void memberFullInfo(Admin admin, ConsoleView ui) {
+  private void memberFullInfo(Admin admin, ConsoleUi ui) {
     List<Member> members = admin.getMembers();
     Member member = ui.selectMember(members);
     while (true) {
@@ -204,7 +204,7 @@ public class MainController {
    * @param admin the admin.
    * @param ui    the console ui.
    */
-  public void itemMenu(Admin admin, ConsoleView ui, MenuView menu) {
+  private void itemMenu(Admin admin, ConsoleUi ui, MenuUi menu) {
     try {
       ItemUserInput choice;
       do {
@@ -239,7 +239,7 @@ public class MainController {
               if (item == null) {
                 break;
               }
-              memberController.updateItemInfo(item, ui);
+              memberController.updateItemInfo(member, item, ui);
             } catch (Exception e) {
               ui.printError();
               itemMenu(admin, ui, menu);
@@ -275,7 +275,7 @@ public class MainController {
    * @param ui    the console Ui.
    * @param menu  the menu ui.
    */
-  public void contractMenu(Admin admin, ConsoleView ui, MenuView menu) {
+  private void contractMenu(Admin admin, ConsoleUi ui, MenuUi menu) {
     try {
       ContractMenuUserInput choice;
       do {

@@ -62,7 +62,7 @@ public class Member implements Cloneable {
   }
 
 
-  public void addCredits(int credits) {
+  protected void addCredits(int credits) {
     balance += credits;
   }
 
@@ -92,6 +92,16 @@ public class Member implements Cloneable {
     }
   }
 
+  /**
+   * update availability of item.
+   *
+   * @param name        for name
+   * @param price       for price
+   * @param description for description
+   */
+  public void updateItem(Item item, String name, int price, String description) {
+    item.updateItem(name, price, description, new ArrayList<>());
+  }
 
   /**
    * Removes the specified item from the member's list of items.
@@ -108,10 +118,6 @@ public class Member implements Cloneable {
 
   public void addContract(Contract contract) {
     contracts.add(contract);
-  }
-
-  public void removeContract(Contract contract) {
-    contracts.remove(contract);
   }
 
   public String getName() {
@@ -134,13 +140,12 @@ public class Member implements Cloneable {
     return balance;
   }
 
-
   /**
    * provide current balance.
    *
    * @param amount credit amount
    */
-  public void deductBalance(int amount) {
+  protected void deductBalance(int amount) {
     if (balance >= amount) {
       balance -= amount;
     } else {

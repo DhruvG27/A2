@@ -11,7 +11,7 @@ import view.enums.MemberUserInput;
  * This is a class Javadoc comment.
  * It prints the differents Menu to manage the lending system.
  */
-public class SwedishMenuUi implements MenuView {
+public class SwedishMenuUi implements MenuUi {
 
   /**
    * This is a Method Javadoc comment.

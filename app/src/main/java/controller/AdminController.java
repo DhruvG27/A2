@@ -2,7 +2,7 @@ package controller;
 
 import model.Admin;
 import model.Member;
-import view.ConsoleView;
+import view.ConsoleUi;
 
 /**
  * This is a class Javadoc comment.
@@ -15,7 +15,7 @@ public class AdminController {
    * @param admin the admin
    * @param ui    the Console Ui
    */
-  public void hardcode(Admin admin, ConsoleView ui) {
+  protected void hardcode(Admin admin, ConsoleUi ui) {
     ui.hardcode(admin);
   }
 
@@ -25,7 +25,7 @@ public class AdminController {
    * @param admin the admin
    * @param ui    the Console Ui
    */
-  public void addNewMember(Admin admin, ConsoleView ui) {
+  protected void addNewMember(Admin admin, ConsoleUi ui) {
     try {
       String name = ui.getName();
       String email = ui.getEmail();
@@ -44,7 +44,7 @@ public class AdminController {
    * @param member the member to update
    * @param ui     the Console Ui
    */
-  public void updateMemberInfo(Admin admin, Member member, ConsoleView ui) {
+  protected void updateMemberInfo(Admin admin, Member member, ConsoleUi ui) {
     String name = ui.getName();
     String email = ui.getEmail();
     String phone = ui.getPhone();
@@ -55,10 +55,9 @@ public class AdminController {
       ui.printInvalidChoice();
       updateMemberInfo(admin, member, ui);
     }
-
   }
 
-  public void advanceDay(Admin admin, ConsoleView ui) {
+  protected void advanceDay(Admin admin, ConsoleUi ui) {
     admin.advanceTime();
   }
 }

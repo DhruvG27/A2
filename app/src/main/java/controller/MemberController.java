@@ -1,13 +1,10 @@
 package controller;
 
-import java.util.ArrayList;
-import java.util.List;
 import model.Admin;
 import model.Category;
-import model.Contract;
 import model.Item;
 import model.Member;
-import view.ConsoleView;
+import view.ConsoleUi;
 
 /**
  * This is a class Javadoc comment.
@@ -20,7 +17,7 @@ public class MemberController {
    * @param m  the member
    * @param ui the Console Ui
    */
-  public void addNewItem(Admin admin, Member m, ConsoleView ui) {
+  protected void addNewItem(Admin admin, Member m, ConsoleUi ui) {
     String name = ui.getName();
     int price = ui.getPrice();
     String description = ui.getDescription();
@@ -37,18 +34,17 @@ public class MemberController {
   /**
    * This method updates the information of an item.
    *
-   * @param item the item to be updated
-   * @param ui   the Console Ui
+   * @param member the member with item
+   * @param item   the item to be updated
+   * @param ui     the Console Ui
    */
-  public void updateItemInfo(Item item, ConsoleView ui) {
+  protected void updateItemInfo(Member member, Item item, ConsoleUi ui) {
     String name = ui.getName();
     int price = ui.getPrice();
     String description = ui.getDescription();
-    Boolean available = true;
-    List<Contract> contracts = new ArrayList<>();
 
     try {
-      item.updateItem(name, price, description, contracts);
+      member.updateItem(item, name, price, description);
     } catch (Exception e) {
       ui.printInvalidChoice();
     }
@@ -61,7 +57,7 @@ public class MemberController {
    * @param selectItem the item to be removed
    * @param ui         the Console Ui
    */
-  public void removeItem(Admin admin, Member member, Item selectItem, ConsoleView ui) {
+  protected void removeItem(Admin admin, Member member, Item selectItem, ConsoleUi ui) {
     try {
       member.removeItem(selectItem, admin.getDay());
       ui.print(selectItem.getName());

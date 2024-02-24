@@ -2,10 +2,10 @@ package controller;
 
 
 import model.Admin;
+import view.EnglishConsoleUi;
 import view.ConsoleUi;
-import view.ConsoleView;
 import view.EnglishMenuUi;
-import view.MenuView;
+import view.MenuUi;
 
 /**
  * Responsible for starting the application.
@@ -18,14 +18,14 @@ public class App {
    * @param args command line arguments.
    */
   public static void main(String[] args) {
-    ConsoleView ui = new ConsoleUi(); // new SwedishConsoleUi();
+    ConsoleUi ui = new EnglishConsoleUi(); // new SwedishConsoleUi();
     Admin admin = new Admin();
 
     AdminController adminctrl = new AdminController();
     adminctrl.hardcode(admin, ui);
 
     MainController mc = new MainController();
-    MenuView menu =  new EnglishMenuUi(); //new SwedishMenuUi();
+    MenuUi menu =  new EnglishMenuUi(); //new SwedishMenuUi();
     mc.run(admin, ui, menu);
   }
 }

@@ -14,11 +14,8 @@ import view.enums.MemberUserInput;
 /**
  * The class for the console user interface.
  */
-public class SwedishConsoleUi implements ConsoleView {
+public class SwedishConsoleUi implements ConsoleUi {
 
-  private String getInput() {
-    return scan.nextLine();
-  }
 
   /**
    * This is a method Javadoc comment.

@@ -1,24 +1,24 @@
 package view;
 
 import com.google.common.base.Utf8;
+import model.*;
+import view.enums.MemberUserInput;
+
 import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
-import model.Admin;
-import model.Category;
-import model.Contract;
-import model.Item;
-import model.Member;
-import view.enums.MemberUserInput;
+import java.util.function.Function;
 
 /**
  * Encapsulates the generic view functionality.
+ * The view has a protected language english, which can be overriden with specific languages
  */
-public interface ConsoleView {
+public abstract class AbstractConsoleUi {
+
   Scanner scan = new Scanner(System.in, "UTF-8");
 
-  default void print(String message) {
+  protected void print(String message) {
     System.out.println(message);
   }
 
@@ -32,71 +32,32 @@ public interface ConsoleView {
    *
    * @return the choice.
    */
-  default int getIntInput() {
+  protected int getIntInput(String errorMessage) {
     while (true) {
       try {
         String input = getInput();
-
         if (input.isEmpty()) {
           return 0;
         } else if (Utf8.isWellFormed(input.getBytes(Charset.forName("UTF-8")))) {
-
           int number = Integer.parseInt(input);
-
           if (number >= 0) {
             return number;
           } else {
-            print("Invalid input, enter a positive number!");
+            throw new IllegalArgumentException(errorMessage);
           }
         } else {
-          print("Invalid input, enter a number!");
+          throw new IllegalArgumentException(errorMessage);
         }
       } catch (Exception e) {
-        print("Invalid input, enter a number!");
+        throw new IllegalArgumentException(errorMessage);
       }
     }
   }
 
-  default void printAddMember() {
-    print("\nThe Members:");
-  }
-
-  default void printError() {
-    print("Cancelling...");
-  }
-
-  private void printMember(Member m, String message) {
-    print(m.getName() + ", " + m.getEmail() + ", "
-        + m.getPhone() + message);
-  }
-
-  default void printMemberAdded(Member m) {
-    printMember(m, " added.");
-  }
-
-  /**
-   * This is a method javadoc comment
-   * it prints a member full information.
-   */
-  default void printMemberFullInfo(Member m) {
-    if (m != null) {
-      print(m.getName() + ", " + m.getEmail() + ", " + m.getMemberId() + ", Phone: "
-          + m.getPhone() + ", Balance: " + m.getBalance() + ", created: " + m.getCreation());
+  protected void printMembers(List<Member> members) {
+    for (int i = 0; i < members.size(); i++) {
+      print("[" + (i + 1) + "] - " + members.get(i).getName());
     }
-  }
-
-  /**
-   * Print all the members in a simple way.
-   *
-   * @param members the list of members.
-   */
-  default void simpleListMember(List<Member> members) {
-    print("\nList members in a simple way:");
-    for (Member member : members) {
-      print(member.getName() + ", " + member.getEmail() + ", Balance: "
-          + member.getBalance() + ", Number of Items: " + member.getItems().size());
-    }
-    print("");
   }
 
   /**
@@ -106,12 +67,10 @@ public interface ConsoleView {
    * @param members the list of members.
    * @return the selected member.
    */
-  default Member selectMember(List<Member> members) {
+  protected Member selectMember(List<Member> members) {
     while (true) {
       print("Choose a member: ");
-      for (int i = 0; i < members.size(); i++) {
-        print("[" + (i + 1) + "] - " + members.get(i).getName());
-      }
+      printMembers(members);
       print("[0] - Cancel");
       System.out.print("Enter your choice: ");
       String choice = getInput();
@@ -136,7 +95,7 @@ public interface ConsoleView {
    * @param member the member
    * @return the selected item
    */
-  default Item selectItem(Member member) {
+  protected Item selectItem(Member member) {
     while (true) {
       if (member != null) {
         if (member.getItems() == null || member.getItems().isEmpty()) {
@@ -183,56 +142,21 @@ public interface ConsoleView {
    *
    * @param members the member who are being listed
    */
-  default void verboseListMember(Iterable<Member> members) {
-    print("\nList members in a verbose way");
+  protected void verboseListMember(Iterable<Member> members, Function<Member, Void> printBorrowedItem, String itemsText, String noItemOwnedText) {
     for (Member m : members) {
       print(m.getName() + ", " + m.getEmail());
       if (!m.getItems().isEmpty()) {
-        print("Items:");
+        print(itemsText);
         for (Item i : m.getItems()) {
-          if (true) {
-            print("- " + i.getName());
-          }
-
+          print("- " + i.getName());
         }
-        printBorrowedItem(m);
+        printBorrowedItem.apply(m);
         print("");
       } else {
-        print("**No item owned!**");
+        print(noItemOwnedText);
         print("");
       }
 
-    }
-
-  }
-
-  private void printBorrowedItem(Member owner) {
-    for (Contract c : owner.getContracts()) {
-      Item borrowedItem = c.getItem();
-      Member borrower = c.getBorrower();
-      print("- " + borrowedItem.getName());
-      print("  -- Borrowed by " + borrower.getName());
-      print("  -- From " + c.getStart() + " to " + c.getEnd());
-    }
-  }
-
-  /**
-   * Print the Item full information.
-   *
-   * @param i the item
-   */
-  private void printItemFullInfo(Item i) {
-    print("");
-    print("Name:" + i.getName());
-    print("Lending cost: " + i.getPrice());
-    print("Created: " + i.getCreation());
-    print("Category: " + i.getCategory());
-    print("Short Description: " + i.getDescription());
-    print("Owner: " + i.getOwner().getName());
-    print("Contracts: ");
-    for (Contract c : i.getContracts()) {
-      print(" -lent to: " + c.getBorrower().getName());
-      print(" -From: " + c.getStart() + " to " + c.getEnd());
     }
 
   }
@@ -243,11 +167,11 @@ public interface ConsoleView {
    *
    * @param admin the admin.
    */
-  default void listMemberItems(Admin admin) {
+  protected void listMemberItems(Admin admin, Function<Item, Void> printItemFullInfo) {
     List<Member> members = admin.getMembers();
     for (Member m : members) {
-      for (Item i : m.getItems()) {
-        printItemFullInfo(i);
+      for (Item item : m.getItems()) {
+        printItemFullInfo.apply(item);
       }
     }
 
@@ -259,7 +183,7 @@ public interface ConsoleView {
    *
    * @return the arraylist of members.
    */
-  default List<Member> hardcode(Admin admin) {
+  protected List<Member> hardcode(Admin admin, String displayMembersMessage) {
     Member john = new Member("John", "john@gmail", "0721234567", 2500,
         new ArrayList<Item>(), new ArrayList<Contract>(), admin.getDay(), admin.generateId());
     Item car = new Item("Volvo", 10, Category.VEHICLE, "Like new", john, new ArrayList<Contract>(), admin.getDay());
@@ -312,13 +236,8 @@ public interface ConsoleView {
     admin.addMember(mark);
     admin.addMember(jane);
 
-    printAddMember();
-    printMemberAdded(john);
-    printMemberAdded(bob);
-    printMemberAdded(alice);
-    printMemberAdded(mark);
-    printMemberAdded(jane);
-
+    print(displayMembersMessage);
+    printMembers(admin.getMembers());
     return admin.getMembers();
   }
 
@@ -329,116 +248,29 @@ public interface ConsoleView {
    * @return the Category enum value corresponding to the user's choice
    */
   private Category getCategoryInput() {
-    while (true) {
-      print("Choose a category:");
-      print("1 - Tool");
-      print("2 - Vehicle");
-      print("3 - Game");
-      print("4 - Toy");
-      print("5 - Sport");
-      print("6 - Other");
-      System.out.print("Enter your choice: ");
-      String choice = getInput();
-      try {
-        int index = Integer.parseInt(choice);
-        switch (index) {
-          case 1:
-            return Category.TOOL;
-          case 2:
-            return Category.VEHICLE;
-          case 3:
-            return Category.GAME;
-          case 4:
-            return Category.TOY;
-          case 5:
-            return Category.SPORT;
-          case 6:
-            return Category.OTHER;
-          default:
-            break;
-        }
-      } catch (Exception e) {
-        print("Invalid input, enter a number!");
-        return null;
+    String choice = getInput();
+    try {
+      int index = Integer.parseInt(choice);
+      switch (index) {
+        case 1:
+          return Category.TOOL;
+        case 2:
+          return Category.VEHICLE;
+        case 3:
+          return Category.GAME;
+        case 4:
+          return Category.TOY;
+        case 5:
+          return Category.SPORT;
+        case 6:
+          return Category.OTHER;
+        default:
+          break;
       }
+    } catch (Exception e) {
+      throw new IllegalArgumentException("Invalid input, enter a number!");
     }
+    return null;
   }
 
-  /**
-   * Print the current day.
-   *
-   * @param admin the admin.
-   */
-  default void printCurrentDay(Admin admin) {
-    print("** Current day: " + admin.getDay() + " **");
-
-  }
-
-  default void printExiting() {
-    System.out.println("Exiting...");
-  }
-
-  default void printInvalidChoice() {
-    System.out.println("Invalid choice");
-  }
-
-  default void printBackToPrevMenu() {
-    System.out.println("Going back to previous menu...");
-  }
-
-  default String getPhone() {
-    print("Enter the phone number: ");
-    return getInput();
-  }
-
-  default String getEmail() {
-    print("Enter the email: ");
-    return getInput();
-  }
-
-  default String getName() {
-    print("Enter the name: ");
-    return getInput();
-  }
-
-  default int getPrice() {
-    print("Enter the price: ");
-    return getIntInput();
-  }
-
-  default String getDescription() {
-    print("Enter the description: ");
-    return getInput();
-  }
-
-  default Category getCategory() {
-    print("Enter the category: ");
-    return getCategoryInput();
-  }
-
-  default void printStart() {
-    print("Enter the start date: ");
-  }
-
-  default void printEnd() {
-    print("Enter the end date: ");
-  }
-
-  default void contractCreated() {
-    print("Contract created!");
-    print("");
-  }
-
-  default void itemNotAvailable(String name) {
-    print("Item is not available.");
-  }
-
-  default void printSelectOwner() {
-    print("Select the owner of the item: ");
-  }
-
-
-  default void printSelectBorrower() {
-    print("Select the borrower of the item: ");
-  }
 }

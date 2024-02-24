@@ -89,16 +89,16 @@ public class Item implements Cloneable {
   /**
    * update availability of item.
    *
-   * @param name2        for name
-   * @param price2       for price
-   * @param description2 for description
-   * @param contracts2   for contracts
+   * @param name        for name
+   * @param price       for price
+   * @param description for description
+   * @param contracts   for contracts
    */
-  public void updateItem(String name2, int price2, String description2, List<Contract> contracts2) {
-    this.name = name2;
-    this.price = price2;
-    this.description = description2;
-    this.contracts = Collections.unmodifiableList(contracts2);
+  protected void updateItem(String name, int price, String description, List<Contract> contracts) {
+    this.name = name;
+    this.price = price;
+    this.description = description;
+    this.contracts = Collections.unmodifiableList(contracts);
   }
 
   @Override
