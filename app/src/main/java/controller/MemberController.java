@@ -7,7 +7,7 @@ import model.Category;
 import model.Contract;
 import model.Item;
 import model.Member;
-import view.ConsoleUi;
+import view.ConsoleView;
 
 /**
  * This is a class Javadoc comment.
@@ -20,7 +20,7 @@ public class MemberController {
    * @param m  the member
    * @param ui the Console Ui
    */
-  public void addNewItem(Admin admin, Member m, ConsoleUi ui) {
+  public void addNewItem(Admin admin, Member m, ConsoleView ui) {
     String name = ui.getName();
     int price = ui.getPrice();
     String description = ui.getDescription();
@@ -40,7 +40,7 @@ public class MemberController {
    * @param item the item to be updated
    * @param ui   the Console Ui
    */
-  public void updateItemInfo(Item item, ConsoleUi ui) {
+  public void updateItemInfo(Item item, ConsoleView ui) {
     String name = ui.getName();
     int price = ui.getPrice();
     String description = ui.getDescription();
@@ -48,7 +48,7 @@ public class MemberController {
     List<Contract> contracts = new ArrayList<>();
 
     try {
-      item.updateItem(name, price, description, available, contracts);
+      item.updateItem(name, price, description, contracts);
     } catch (Exception e) {
       ui.printInvalidChoice();
     }
@@ -61,7 +61,7 @@ public class MemberController {
    * @param selectItem the item to be removed
    * @param ui         the Console Ui
    */
-  public void removeItem(Admin admin, Member member, Item selectItem, ConsoleUi ui) {
+  public void removeItem(Admin admin, Member member, Item selectItem, ConsoleView ui) {
     try {
       member.removeItem(selectItem, admin.getDay());
       ui.print(selectItem.getName());

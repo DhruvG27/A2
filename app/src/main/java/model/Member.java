@@ -170,7 +170,7 @@ public class Member implements Cloneable {
    * @param phone the new phone number of the member
    * @throws IllegalArgumentException if the name or email is invalid
    */
-  public void updateMemberInformation(String name, String email, String phone) {
+  protected void updateMemberInformation(String name, String email, String phone) {
     checkName(name);
     checkEmail(email);
 
@@ -193,8 +193,5 @@ public class Member implements Cloneable {
     } catch (CloneNotSupportedException e) {
       throw new AssertionError(); // should not happen
     }
-
   }
-
-
 }

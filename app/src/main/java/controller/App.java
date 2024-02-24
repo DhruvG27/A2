@@ -3,7 +3,8 @@ package controller;
 
 import model.Admin;
 import view.ConsoleUi;
-import view.MenuUi;
+import view.ConsoleView;
+import view.EnglishMenuUi;
 import view.MenuView;
 
 /**
@@ -17,14 +18,14 @@ public class App {
    * @param args command line arguments.
    */
   public static void main(String[] args) {
-    ConsoleUi ui = new ConsoleUi();
+    ConsoleView ui = new ConsoleUi(); // new SwedishConsoleUi();
     Admin admin = new Admin();
 
     AdminController adminctrl = new AdminController();
     adminctrl.hardcode(admin, ui);
 
     MainController mc = new MainController();
-    MenuView menu =  new MenuUi(); //new SwedishMenuUi();
+    MenuView menu =  new EnglishMenuUi(); //new SwedishMenuUi();
     mc.run(admin, ui, menu);
   }
 }

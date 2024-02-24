@@ -5,7 +5,7 @@ import model.Admin;
 import model.Contract;
 import model.Item;
 import model.Member;
-import view.ConsoleUi;
+import view.ConsoleView;
 
 /**
  * The ContractController class handles the creation of new contracts
@@ -19,7 +19,7 @@ public class ContractController {
    * @param admin the admin object containing all members and items
    * @param ui    the ConsoleUi object for user input and output
    */
-  public void newContract(Admin admin, ConsoleUi ui) {
+  public void newContract(Admin admin, ConsoleView ui) {
     List<Member> members = admin.getMembers();
     try {
       ui.printSelectOwner();

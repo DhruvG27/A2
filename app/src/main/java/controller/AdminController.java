@@ -1,10 +1,8 @@
 package controller;
 
-import java.util.ArrayList;
-import java.util.List;
 import model.Admin;
 import model.Member;
-import view.ConsoleUi;
+import view.ConsoleView;
 
 /**
  * This is a class Javadoc comment.
@@ -17,7 +15,7 @@ public class AdminController {
    * @param admin the admin
    * @param ui    the Console Ui
    */
-  public void hardcode(Admin admin, ConsoleUi ui) {
+  public void hardcode(Admin admin, ConsoleView ui) {
     ui.hardcode(admin);
   }
 
@@ -25,9 +23,9 @@ public class AdminController {
    * Adds a new member to the system.
    *
    * @param admin the admin
-   * @param ui the Console Ui
+   * @param ui    the Console Ui
    */
-  public void addNewMember(Admin admin, ConsoleUi ui) {
+  public void addNewMember(Admin admin, ConsoleView ui) {
     try {
       String name = ui.getName();
       String email = ui.getEmail();
@@ -46,7 +44,7 @@ public class AdminController {
    * @param member the member to update
    * @param ui     the Console Ui
    */
-  public void updateMemberInfo(Admin admin, Member member, ConsoleUi ui) {
+  public void updateMemberInfo(Admin admin, Member member, ConsoleView ui) {
     String name = ui.getName();
     String email = ui.getEmail();
     String phone = ui.getPhone();
@@ -60,7 +58,7 @@ public class AdminController {
 
   }
 
-  public void advanceDay(Admin admin, ConsoleUi ui) {
+  public void advanceDay(Admin admin, ConsoleView ui) {
     admin.advanceTime();
   }
 }
